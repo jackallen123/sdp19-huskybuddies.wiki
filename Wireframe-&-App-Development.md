@@ -3,7 +3,7 @@ In order to get our app to its current state, it had to go many changes during d
 
 ## Log-in / Sign-in
 
-![image](https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba)
+#### ![image](https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba)
 
 Overall there wasn't too much change when it came to the development of this page. One thing we did edit from the original was routing back to the log-in page as we realized that if the user accidentally clicked the sign-in option there was no way to undo this. We also added a name section to the sign-up page as we considered the fact that not everyone goes by their government name on their ID so giving this option could make our users feel more comfortable. We also purposefully made it so you had to have a UConn ID to sign-up for security reasons as there is sensitive data in the app we wouldn't want strangers getting into that could potentially bring harm to students which is the last thing we want.
 
@@ -19,4 +19,3 @@ Overall there wasn't too much change when it came to the development of this pag
 
 ## Overall Design 
 When picking the name of our app, we wanted to have affiliation with University of Connecticut without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since the UConn is quite famous due to their basketball reputation, their logo and use of it have a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app.
-
