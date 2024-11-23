@@ -1,7 +1,8 @@
 ## Background
-In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, and why we made the decisions we made when creating it.
+In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots and why we made the decisions we made when creating it.
 
-## Log-in
+## Log-in / Sign-in
+Overall there wasn't too much change when it came to the development of this page. One thing we did edit from the original was routing back to the log-in page as we realized that if the user accidentally clicked the sign-in option there was no way to undo this. We also added a name section to the sign-up page as we considered the fact that not everyone goes by their government name on their ID so giving this option could make our users feel more comfortable. We also purposefully made it so you had to have a UConn ID to sign-up for security reasons as there is sensitive data in the app we wouldn't want strangers getting into that could potentially bring harm to students which is the last thing we want.
 
 ## Home
 
