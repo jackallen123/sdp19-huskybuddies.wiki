@@ -1,5 +1,5 @@
 ## Background
-In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots and why we made the decisions we made when creating it.
+In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots of the app in its entirety and why we made the decisions we made when creating it.
 
 ## Log-in / Sign-in
 
