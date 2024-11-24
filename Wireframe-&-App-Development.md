@@ -17,7 +17,17 @@ Overall there wasn't too much change when it came to the development of this pag
 
 ## Home
 
-This was probably the page that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized and give the users a quick taste of the entire app in one page. We then decided to move the user set-up to the settings page and instead began to incorporate a little bit of each part of the app onto the home page so the user could quickly get use to what the app had to offer and their most important information was all easily accessible in one place.
+Wireframe:
+
+<img src="" alt="drawing" width="300" height="300"/>
+<img src="" alt="drawing" width="300" height="300"/>
+
+Final:
+
+<img src="" alt="drawing" width="300" height="400"/>
+<img src="" alt="drawing" width="300" height="400"/>
+<br/><br/>
+This was probably the page that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized and give the users a quick taste of the entire app in one page. We then decided to move the user set-up to the settings page and instead began to incorporate a little bit of each part of the app onto the home page so the user could quickly get use to what the app had to offer and their most important information was all easily accessible in one place. Since the app is also geared toward freshmen we also thought it would be helpful to add resources to the header of this page which leads to the websites when clicked.
 
 ## Messaging 
 
@@ -28,4 +38,4 @@ This was probably the page that went through the most amount of changes. Initial
 ## Settings
 
 ## Overall Design 
-When picking the name of our app, we wanted to have affiliation with University of Connecticut without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since the UConn is quite famous due to their basketball reputation, their logo and use of it have a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app.
+When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since the UConn is quite famous due to their basketball reputation, their logo and use of it have a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. 
