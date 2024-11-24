@@ -4,9 +4,8 @@ In order to get our app to its current state, it had to go many changes during d
 ## Log-in / Sign-in
 
 Wireframe:
-<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="200"/>
-![image](https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba) { width: 200px; }
-![image](https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6) { width: 200px; }
+<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="1000"/>
+<img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="1000"/>
 
 Final:
 ![image](https://github.com/user-attachments/assets/b5e1fc63-d736-4695-9e7e-8735f5ae6ce4) { width: 200px; }
