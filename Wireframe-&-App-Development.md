@@ -5,8 +5,8 @@ In order to get our app to its current state, it had to go many changes during d
 
 Wireframe:
 
-<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="300" height="300"/>
-<img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="300" height="300"/>
+<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="300" height="400"/>
+<img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="300" height="400"/>
 
 Final:
 
