@@ -17,6 +17,8 @@ Overall there wasn't too much change when it came to the development of this pag
 
 ## Home
 
+This was probably the page that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized and give the users a quick taste of the entire app in one page. We then decided to move the user set-up to the settings page and instead began to incorporate a little bit of each part of the app onto the home page so the user could quickly get use to what the app had to offer and their most important information was all easily accessible in one place.
+
 ## Messaging 
 
 ## Matching
