@@ -30,7 +30,10 @@ This was probably the page that went through the most amount of changes. Initial
 
 ## Messaging 
 
+Wireframe:
 <img src="" alt="drawing" width="300" height"300"/>
+
+Final:
 <img src="" alt="drawing" width="300" height="400"/>
 <br/><br/>
 
