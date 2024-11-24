@@ -4,10 +4,12 @@ In order to get our app to its current state, it had to go many changes during d
 ## Log-in / Sign-in
 
 Wireframe:
+
 <img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="500"/>
 <img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="500"/>
 
 Final:
+
 <img src="https://github.com/user-attachments/assets/b5e1fc63-d736-4695-9e7e-8735f5ae6ce4" alt="drawing" width="500"/>
 <img src="https://github.com/user-attachments/assets/a65b3fe9-4565-4bd1-8ec1-4898e28b59d4" alt="drawing" width="500"/>
 
