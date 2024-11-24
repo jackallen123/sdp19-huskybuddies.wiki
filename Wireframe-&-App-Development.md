@@ -5,13 +5,13 @@ In order to get our app to its current state, it had to go many changes during d
 
 Wireframe:
 
-<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="300" height="200"/>
-<img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="300" height="200"/>
+<img src="https://github.com/user-attachments/assets/993da47b-c820-44f2-901d-2073d76b61ba" alt="drawing" width="300" height="300"/>
+<img src="https://github.com/user-attachments/assets/920b896b-1a4f-4a66-8e54-c029e95812d6" alt="drawing" width="300" height="300"/>
 
 Final:
 
-<img src="https://github.com/user-attachments/assets/b5e1fc63-d736-4695-9e7e-8735f5ae6ce4" alt="drawing" width="300" height="200"/>
-<img src="https://github.com/user-attachments/assets/a65b3fe9-4565-4bd1-8ec1-4898e28b59d4" alt="drawing" width="300" height="200"/>
+<img src="https://github.com/user-attachments/assets/b5e1fc63-d736-4695-9e7e-8735f5ae6ce4" alt="drawing" width="300" height="300"/>
+<img src="https://github.com/user-attachments/assets/a65b3fe9-4565-4bd1-8ec1-4898e28b59d4" alt="drawing" width="300" height="300"/>
 
 
 Overall there wasn't too much change when it came to the development of this page. One thing we did edit from the original was routing back to the log-in page as we realized that if the user accidentally clicked the sign-in option there was no way to undo this. We also added a name section to the sign-up page as we considered the fact that not everyone goes by their government name on their ID so giving this option could make our users feel more comfortable. We also purposefully made it so you had to have a UConn ID to sign-up for security reasons as there is sensitive data in the app we wouldn't want strangers getting into that could potentially bring harm to students which is the last thing we want.
