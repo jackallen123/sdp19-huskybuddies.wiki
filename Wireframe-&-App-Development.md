@@ -48,9 +48,8 @@ Wireframe:
 
 Final:
 
-<img src="https://github.com/user-attachments/assets/c00de017-ae09-4857-b10e-e3d3bb7741af"alt="drawing" width="300" height="450"/>
+<img src="https://github.com/user-attachments/assets/c00de017-ae09-4857-b10e-e3d3bb7741af" alt="drawing" width="300" height="450"/>
 <br/><br/>
-
 
 
 ## Events
