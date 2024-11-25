@@ -25,12 +25,12 @@ Final:
 
 <img src="https://github.com/user-attachments/assets/a262b0aa-40e7-42d8-a384-ab6250dd8238" alt="drawing" width="300" height="450"/>
 <br/><br/>
-This was probably the page that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized and give the users a quick taste of the entire app in one page. We then decided to move the user set-up to the settings page and instead began to incorporate a little bit of each part of the app onto the home page so the user could quickly get use to what the app had to offer and their most important information was all easily accessible in one place. Since the app is also geared toward freshmen we also thought it would be helpful to add resources to the header of this page which leads to the websites when clicked.
+The home page was probably the one that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized and give the users a quick taste of the entire app in one page. We then decided to move the user set-up to the settings page and instead began to incorporate a little bit of each part of the app onto the home page so the user could quickly get use to what the app had to offer and their most important information was all easily accessible in one place. Since the app is also geared toward freshmen we also thought it would be helpful to add resources to the header of this page which leads to the websites when clicked.
 
 ## Messaging 
 
 Wireframe:
-<img src="" alt="drawing" width="300" height"300"/>
+<img src="image](https://github.com/user-attachments/assets/512e5398-6196-45d7-b889-e7b3748dd170" alt="drawing" width="300" height"300"/>
 
 Final:
 <img src="" alt="drawing" width="300" height="400"/>
