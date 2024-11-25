@@ -1,7 +1,7 @@
 ## Background
 In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots of the app in its entirety and why we made the decisions we made when creating it.
 
-## Log-in / Sign-in
+## Log-in / Sign-up
 
 Wireframe:
 
@@ -13,7 +13,7 @@ Final:
 <img src="https://github.com/user-attachments/assets/b5e1fc63-d736-4695-9e7e-8735f5ae6ce4" alt="drawing" width="300" height="500"/>
 <img src="https://github.com/user-attachments/assets/a65b3fe9-4565-4bd1-8ec1-4898e28b59d4" alt="drawing" width="300" height="500"/>
 <br/><br/>
-Overall there wasn't too much change when it came to the development of this page. One thing we did edit from the original was routing back to the log-in page as we realized that if the user accidentally clicked the sign-in option there was no way to undo this. We also added a name section to the sign-up page as we considered the fact that not everyone goes by their government name on their ID so giving this option could make our users feel more comfortable. We also purposefully made it so you had to have a UConn ID to sign-up for security reasons as there is sensitive data in the app we wouldn't want strangers getting into that could potentially bring harm to students which is the last thing we want.
+Overall there wasn't too much change when it came to the development of this page. One thing we did edit from the original was routing back to the log-in page as we realized that if the user accidentally clicked the sign-up option there was no way to undo this. We also added a name section to the sign-up page as we considered the fact that not everyone goes by their government name on their ID so giving this option could make our users feel more comfortable. We also purposefully made it so you had to have a UConn ID to sign-up for security reasons as there is sensitive data in the app we wouldn't want strangers getting into that could potentially bring harm to students which is the last thing we want.
 
 ## Home
 
@@ -41,6 +41,17 @@ Final:
 This page did not change much from the wireframe. We wanted to keep the messaging similar to one integrated within the phone so it is easy for the user to operate.  
 
 ## Matching
+
+Wireframe:
+
+<img src="https://github.com/user-attachments/assets/6c704c3a-0ad6-451d-b54a-0cbb81263f7a" alt="drawing" width="300" height="350"/>
+
+Final:
+
+<img src="https://github.com/user-attachments/assets/c00de017-ae09-4857-b10e-e3d3bb7741af"alt="drawing" width="300" height="450"/>
+<br/><br/>
+
+
 
 ## Events
 
