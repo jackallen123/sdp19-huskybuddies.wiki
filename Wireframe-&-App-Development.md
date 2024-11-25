@@ -30,7 +30,7 @@ The home page was probably the one that went through the most amount of changes.
 ## Messaging 
 
 Wireframe:
-<img src="image](https://github.com/user-attachments/assets/512e5398-6196-45d7-b889-e7b3748dd170" alt="drawing" width="300" height"300"/>
+<img src="https://github.com/user-attachments/assets/512e5398-6196-45d7-b889-e7b3748dd170" alt="drawing" width="300" height"300"/>
 
 Final:
 <img src="" alt="drawing" width="300" height="400"/>
