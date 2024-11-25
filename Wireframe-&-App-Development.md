@@ -30,11 +30,15 @@ The home page was probably the one that went through the most amount of changes.
 ## Messaging 
 
 Wireframe:
-<img src="https://github.com/user-attachments/assets/512e5398-6196-45d7-b889-e7b3748dd170" alt="drawing" width="300" height"300"/>
+
+<img src="https://github.com/user-attachments/assets/6394d892-aeaf-4c96-9f5f-a0459e24b8f5" alt="drawing" width="300" height="350"/>
 
 Final:
-<img src="" alt="drawing" width="300" height="400"/>
+
+<img src="https://github.com/user-attachments/assets/1987e15b-c8c7-4e39-b2eb-a18fef12a81c" alt="drawing" width="300" height="450"/>
 <br/><br/>
+
+This page did not change much from the wireframe. We wanted to keep the messaging similar to those integrated within the phone so it is easy for the user to operate.  
 
 ## Matching
 
@@ -43,4 +47,4 @@ Final:
 ## Settings
 
 ## Overall Design 
-When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since the UConn is quite famous due to their basketball reputation, their logo and use of it have a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. 
+When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since UConn is quite famous due to their basketball reputation, their logo and use of it had a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. We also added a navigation bar at the bottom of the app to allow accessibility to all the pages. Since our app is mainly about our matching component, we decided to place that in the middle.
