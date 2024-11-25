@@ -38,7 +38,7 @@ Final:
 <img src="https://github.com/user-attachments/assets/1987e15b-c8c7-4e39-b2eb-a18fef12a81c" alt="drawing" width="300" height="450"/>
 <br/><br/>
 
-This page did not change much from the wireframe. We wanted to keep the messaging similar to those integrated within the phone so it is easy for the user to operate.  
+This page did not change much from the wireframe. We wanted to keep the messaging similar to one integrated within the phone so it is easy for the user to operate.  
 
 ## Matching
 
