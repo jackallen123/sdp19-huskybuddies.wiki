@@ -1,5 +1,5 @@
 ## Background
-In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots of the app in its entirety and why we made the decisions we made when creating it.
+In order to get our app to its current state, it had to go many changes during developmental meetings. Without having a sponsor for guidance, we had to do a lot of the planning and decision making for this app on our own. Here we will capture how our app came to be from its original brainstorming state, the wireframe, with commented screenshots of the app in its entirety and why we made the decisions we made when creating it.
 
 ## Log-in / Sign-up
 
@@ -37,8 +37,7 @@ Final:
 
 <img src="https://github.com/user-attachments/assets/1987e15b-c8c7-4e39-b2eb-a18fef12a81c" alt="drawing" width="300" height="450"/>
 <br/><br/>
-
-This page did not change much from the wireframe. We wanted to keep the messaging similar to one integrated within the phone so it is easy for the user to operate.  
+The messaging page did not change much from the wireframe. We wanted to keep the messaging similar to one integrated within the phone so it is easy for the user to operate.  
 
 ## Matching
 
@@ -50,11 +49,27 @@ Final:
 
 <img src="https://github.com/user-attachments/assets/c00de017-ae09-4857-b10e-e3d3bb7741af" alt="drawing" width="300" height="450"/>
 <br/><br/>
-
+Overall the matching page also stayed similar to the original design with a few tweaks. When looking for matches we thought it would be helpful for the user to see their profile. This would allow the user to quickly see what they put in their profile and what they were being matched on. We also thought it would be helpful to see both their recent matches and full match list. Since there was more being added to this page, to free up some space the match buttons were but horizontally in a navigation bar as opposed to vertically in the wireframe. 
 
 ## Events
+Wireframe:
+
+<img src="https://github.com/user-attachments/assets/b72fad54-6bc4-495b-8be4-1a9c48f60ae7" alt="drawing" width="300" height="350"/>
+
+Final:
+
+<img src="https://github.com/user-attachments/assets/5fecdf6e-7d5d-4777-8012-61034a8a52bd" width="300" height="450"/>
+<br/><br/>
+The events page was moved around a bit compared to the wireframe. The featured events page was moved to the home page. Then the "Add Event", "Schedule a Study Session", and "View Calendar" buttons were added. The "Add Event" button was added to allow users to add their own events. During the development process of the app we realized that making friends through study sessions was one of the main purposes of our app, however there was no where to do that in the wireframe. We decided it would be best to add this feature to this page. After putting the calendar on the events page it seemed a bit crammed after the new functionality that was added so we decided it would be better on its own page instead. 
 
 ## Settings
+Wireframe:
+
+<img src="https://github.com/user-attachments/assets/e720df39-54d3-4d24-852a-54b28d4a9e79" alt="drawing" width="300" height="350"/>
+
+Final:
+
+<img src="https://github.com/user-attachments/assets/837bec27-6a65-4226-82b5-4c70f206f0c0" width="300" height="450"/>
 
 ## Overall Design 
-When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since UConn is quite famous due to their basketball reputation, their logo and use of it had a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. We also added a navigation bar at the bottom of the app to allow accessibility to all the pages. Since our app is mainly about our matching component, we decided to place that in the middle.
+When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since UConn is quite famous due to their basketball reputation, their logo and use of it had a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. We also added a navigation bar at the bottom of the app to allow accessibility to all the pages. Since our app is mainly about our "buddy" matching component, we decided to place that in the middle.
