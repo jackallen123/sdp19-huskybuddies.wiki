@@ -12,7 +12,7 @@ After opening the HuskyBuddies folder you should see the following folders: ".ex
 
 ## App Folder
 
-As you could guess, here is where most of our app lives and accesses other parts of the app. Within the app folder is the screens folder, if you open it you can see how each one of our app pages in created. Outside of the screens folder is where the log-in page and other pages are located. 
+As you could guess, here is where most of our app lives and accesses other parts of the app. Within the app folder is the screens folder, if you open it you can see how each one of our app pages is created. Outside of the screens folder is where the log-in page and other pages are located. 
 
 ## Assets Folder
 
@@ -20,7 +20,7 @@ This folder contains two folders: "fonts" and "images". These folders store the 
 
 ## Backend Folder
 
-This folder contains all of the necessities to run the backend for the app. This would contain things like pulling the classes for the "Manage Courses" feature on the settings page or web-scraping.
+This folder contains all of the necessities to run the backend for the app. This would contain things like pulling the classes for the "Manage Courses" feature on the settings page or web scraping.
 
 ## Components Folder
 
@@ -28,10 +28,11 @@ If a page from the screens section of the app folder leads to an additional scre
 
 ## Constants Folder
 
+This is another folder to make it easier to keep the app consistent. Inside this folder is where we store our colors for the app to use throughout the different screens.
 
 ## Utils Folder
 
-
+Here we store more files to run the backend file such as the course display after web scrapping.
 
 
 
