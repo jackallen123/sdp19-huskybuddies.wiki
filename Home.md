@@ -4,4 +4,4 @@ Welcome to the sdp19-huskybuddies wiki!
 
 ## Authors
 
-Hanna Hollenbeck - Configuration, Wireframe & Development 
+Hanna Hollenbeck - Configuration, Wireframe & App Development 
