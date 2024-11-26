@@ -60,7 +60,7 @@ Final:
 
 <img src="https://github.com/user-attachments/assets/5fecdf6e-7d5d-4777-8012-61034a8a52bd" width="300" height="450"/>
 <br/><br/>
-The events page was moved around a bit compared to the wireframe. The featured events page was moved to the home page. Then the "Add Event", "Schedule a Study Session", and "View Calendar" buttons were added. The "Add Event" button was added to allow users to add their own events. During the development process of the app we realized that making friends through study sessions was one of the main purposes of our app, however there was no where to do that in the wireframe. We decided it would be best to add this feature to this page. After putting the calendar on the events page it seemed a bit crammed after the new functionality that was added so we decided it would be better on its own page instead. 
+The events page was moved around a bit compared to the wireframe. The featured events page was moved to the home page. Then the "Add Event", "Schedule a Study Session", and "View Calendar" buttons were added. The "Add Event" button was added to allow users to add their own events. During the development process of the app we realized that making friends through study sessions was one of the main purposes of our app, however there was no where to do that in the wireframe. We decided it would be best to add this feature to this page. After putting the calendar on the events page it seemed a bit crammed after the new functionality that was added so we decided it would be better on its own page instead hence the "My Calendar" button. 
 
 ## Settings
 Wireframe:
