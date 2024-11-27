@@ -75,12 +75,12 @@ async function retryOperation<T>(
 
 #### `getSubjectLinks()`    
 
-**Purpose:**  
-Extracts all of the subject links from the UConn course catalog page  
+**Purpose:**    
+Extracts all of the subject links from the UConn course catalog page.      
 **Implementation:**  
-The function uses Cheerio to parse the HTML of the specified URL and extracts the anchor links starting with `#`, ensuring that we only get the data we need and not any extraneous data.
-**How it's used:**  
-This function will be used by the `scrapeAllCourses()` function in order to get the link for each of the courses in the catalog page. 
+The function uses Cheerio to parse the HTML of the specified URL and extracts the anchor links starting with `#`, ensuring that we only get the data we need and not any extraneous data.  
+**How it's used:**   
+This function will be used by the `scrapeAllCourses()` function in order to get the link for each of the courses in the catalog page.   
 
 
 ```ts
