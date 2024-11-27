@@ -4,12 +4,11 @@ This page provides a comprehensive overview of the backend functionality for our
 
 ## Why Web Scraping?  
 
-When putting our mobile application together for UConn undergraduate students, one of our key features is enabling users to match with other users based on similar courses. As such, we needed to enable users to build their course schedules within the app itself. The challenge was accessing UConn course data, which is not publicly available through an official API. After researching potential solutions, web scraping emerged as the most viable option. It allows for us to retrieve up-to-date course information directly from the UConn Catalog website, including course names, sections, schedules, instructors, and more.
+One of the key features of our mobile application is to enable students to match with other students based on shared courses. As such, we needed to enable users to build their course schedules within our app. The challenge of this was accessing UConn's course data, which is not publicly available through an official API endpoint. After researching potential solutions, web scraping emerged as the most viable option. It allows for us to retrieve up-to-date course information directly from the UConn Catalog website, including course names, sections, schedules, instructors, and more.
 
 **Key considerations for choosing web scraping:**  
-1. **Real-Time Updates:** Scraping ensures we always have the latest data directly from the source, and the scripts are easily adaptable to fetch course information from different terms (i.e., Spring 2025 instead of Fall 2024).  
-2. **Dynamic Data Handling:** Some parts of the catalog require handling dynamic web pages rendered on the client side, which necessitated the use of Puppeteer.  
-3. **Cost Efficiency:** Building a custom scraper is more affordable than seeking third-party services or building a partnership with UConn IT.  
+1. **Real-Time Updates:** Scraping ensures we always have the latest data directly from the source, and the scripts are easily adaptable to fetch course information from different terms (e.g., Spring 2025 instead of Fall 2024), different campuses (i.e., Stamford Campus instead of Storrs campus), or any other customization we want to implement, making our backend very adaptable.
+2. **Dynamic Data Handling:** Some parts of the catalog require handling dynamic web pages rendered on the client side, which necessitated the use of Puppeteer.
 
 ## Web Scraping Implementation (`helper.ts`)
 
