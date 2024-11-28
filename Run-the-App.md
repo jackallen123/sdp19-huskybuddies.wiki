@@ -93,14 +93,43 @@ This should populate the following message in your terminal: `server running on 
 # How the App Works
 
 ## Overview
-Now that the app is up and running with the backend.
+Now that the app is up and running with the backend. It is ready for use, here is a general guide for how users can go about interacting with the app:
+
+### Creating Your Course Schedule
+1. **Open the App on Expo Go**:
+   - As seen above, scan the QR code that was on the Expo dashboard using your mobile device.
+
+2. **Navigate to the Settings Page**:
+   - Log into the app using correct credentials.
+   - Tap on the **Settings Cog** option on the app navigation bar.
+   - Click **Manage Courses** to start adding courses to your schedule.
+
+3. **Add Courses to Your Schedule**:
+   - Tap the three dots in the top-right corner and select **Add Course**.
+   - The app will fetch and display all available courses from the UConn catalog via the backend server.
+
+4. **View Course Sections**:
+   - Tap on a course from the list.
+   - The app will load and display detailed section information, including schedules, instructors, and locations.
+
+5. **Explore and Build Your Schedule**:
+   - Select courses and sections to add to your schedule.
+   - The app dynamically updates your schedule based on the courses and sections you choose.
+
+<div style="display: flex; gap: 100px;">
+  <img src="https://github.com/user-attachments/assets/ab7cf591-f452-494e-a9e0-b52965974656" alt="Home Page" width="200">
+  <img src="https://github.com/user-attachments/assets/19093991-1604-4765-8c6e-8e40939a929f" alt="Setting" width="200">
+  <img src="https://github.com/user-attachments/assets/13b68297-2d7a-493b-9a6f-5525980d46d1" alt="Three Dots" width="200">
+  <img src="https://github.com/user-attachments/assets/e395b67a-a830-41bb-867d-ad5ce7f83208" alt="Add Course" width="200">
+  <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="200">
+</div>
 
 
 ### Data Flow in the App
-- Front-end: 
+- Frontend: 
   - Sends a request to the backend for courses (section data)
   - Dynamically updates the user interface (course schedule)
 
-- Back-end:
+- Backend:
   - Receives request from front-end and fetches the data using web-scraping
   - Responds to front with current course information
