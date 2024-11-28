@@ -1,6 +1,7 @@
 # Contents
-1. [Run the Frontend](#RuntheFrontend)
-2. [Run the Backend](#RuntheBackend)
+1. [Run the Frontend](#run-the-frontend)
+2. [Run the Backend](#run-the-backend)
+3. [How the App Works](#how-the-app-works)
 
 # Run the Frontend
 
