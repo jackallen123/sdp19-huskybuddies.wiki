@@ -1,4 +1,4 @@
-# Run the App
+# Run the Frontend
 
 ## Overview
 This guide provides step-by-step instructions to set up, run, and understand the app. It covers prerequisites, installation instructions, environment setup, running the backend, using the Expo CLI, and understanding key functionalities of the app. The hope is that by following this guide, you will be able to run the app successfully on your mobile device.
