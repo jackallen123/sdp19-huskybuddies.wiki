@@ -1,5 +1,4 @@
 ## Navigation
-
 * [Home](https://github.com/jackallen123/sdp19-huskybuddies/wiki)
 * [Documentation Ownership](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Documentation-Ownership)
 * [Configuration](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Configuration)
