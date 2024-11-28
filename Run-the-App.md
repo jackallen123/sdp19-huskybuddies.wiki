@@ -2,6 +2,11 @@
 1. [Run the Frontend](#run-the-frontend)
 2. [Run the Backend](#run-the-backend)
 3. [How the App Works](#how-the-app-works)
+   - [Creating Your Course Schedule](#creating-your-course-schedule)
+   - [Student Matching Page](#student-matching-page)
+   - [Events](#events)
+   - [Messaging](#messaging)
+   - [Data Flow in The App](#data-flow-in-the-app)
 
 # Run the Frontend
 
@@ -129,6 +134,11 @@ Now that the app is up and running with the backend. It is ready for use, here i
   <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="175">
 </div>
 
+### Student Matching Page
+
+### Events
+
+### Messaging
 
 ### Data Flow in the App
 - Frontend: 
