@@ -7,10 +7,13 @@ This guide provides step-by-step instructions to set up, run, and understand the
 Ensure you have the following installed before proceeding:
 - **Operating System**:
   - The app is compatible with major operating systems, including Ubuntu 20.04, Windows 10, and macOS 10.15
+
 - **Programming Language**:
   - Node.js, React Native
+
 - **Package Manager**
   - npm or pip
+
 - **Tools**:
   - Git, Expo CLI
 
@@ -92,3 +95,12 @@ This should populate the following message in your terminal: `server running on 
 ## Overview
 Now that the app is up and running with the backend.
 
+
+### Data Flow in the App
+- Front-end: 
+  - Sends a request to the backend for courses (section data)
+  - Dynamically updates the user interface (course schedule)
+
+- Back-end:
+  - Receives request from front-end and fetches the data using web-scraping
+  - Responds to front with current course information
