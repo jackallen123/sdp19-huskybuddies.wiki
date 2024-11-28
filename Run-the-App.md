@@ -117,11 +117,11 @@ Now that the app is up and running with the backend. It is ready for use, here i
    - The app dynamically updates your schedule based on the courses and sections you choose.
 
 <div style="display: flex; gap: 100px;">
-  <img src="https://github.com/user-attachments/assets/ab7cf591-f452-494e-a9e0-b52965974656" alt="Home Page" width="200">
-  <img src="https://github.com/user-attachments/assets/19093991-1604-4765-8c6e-8e40939a929f" alt="Setting" width="200">
-  <img src="https://github.com/user-attachments/assets/13b68297-2d7a-493b-9a6f-5525980d46d1" alt="Three Dots" width="200">
-  <img src="https://github.com/user-attachments/assets/e395b67a-a830-41bb-867d-ad5ce7f83208" alt="Add Course" width="200">
-  <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="200">
+  <img src="https://github.com/user-attachments/assets/ab7cf591-f452-494e-a9e0-b52965974656" alt="Home Page" width="175">
+  <img src="https://github.com/user-attachments/assets/19093991-1604-4765-8c6e-8e40939a929f" alt="Setting" width="175">
+  <img src="https://github.com/user-attachments/assets/13b68297-2d7a-493b-9a6f-5525980d46d1" alt="Three Dots" width="175">
+  <img src="https://github.com/user-attachments/assets/e395b67a-a830-41bb-867d-ad5ce7f83208" alt="Add Course" width="175">
+  <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="175">
 </div>
 
 
