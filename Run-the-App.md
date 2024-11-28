@@ -48,7 +48,7 @@ Then download the Expo Client App on your mobile device:
 ### 3. Clone the Repository and Navigate into the Repository
 Use Git to clone and navigate to the project directory:
 ```bash
-git clone https://github.com/yourusername/your-repo-name.git
+git clone https://github.com/jackallen123/sdp19-huskybuddies.git
 cd HuskyBuddies
 ```
 
