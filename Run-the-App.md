@@ -55,6 +55,40 @@ This will open the development dashboard in your terminal.
 
 Once the server is up, scan the QR code with the **Expo Go** app on your mobile device to view the app on your phone.
 
-### 6. Start Up the Backend
-
 # Run the Backend
+
+## Overview
+Currently the backend implementation we have in place is responsible for retrieving and supplying course data necessary to make the app functional. It uses web scraping to fetch data from the UCONN catalog, see [Backend Overview: Web Scraping and API Design](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview:-Web-Scraping-and-API-Design) for more details.
+
+### 1. Navigate to the Backend Folder
+```bash
+cd ./HuskyBuddies/backend
+```
+
+### 2. Install the Backend Dependencies
+```bash
+npm install
+```
+
+### 3. Configure the IP Address
+To ensure the app can access the backend on mobile devices, replace marked areas with your machine's in the following files:
+- `addCourse.tsx`
+- `addSection.tsx`
+- `index.ts`
+
+To find your local IP address use the following commands:
+- For macOS/Linux: `ifconfig`
+- For Windows: `ipconfig`
+
+### 4. Start Running the Backend Server
+In a separate terminal than the one running `npx expo start`, run the following command:
+```bash
+npx ts-node index.ts
+```
+This should populate the following message in your terminal: `server running on ...`
+
+# How the App Works
+
+## Overview
+Now that the app is up and running with the backend.
+
