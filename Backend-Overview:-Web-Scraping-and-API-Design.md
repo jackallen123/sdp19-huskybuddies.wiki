@@ -262,13 +262,11 @@ Orchestrate a comprehensive scraping process that collects course information fr
 
 **Key Components:**  
 
-1. dfg
-* wer
 
-1. Batch Processing  
-- Divides subject links into manageable batches  
-- Processes batches concurrently to optimize performance  
-- Introduces controlled delays between batches to respect server resources  
+1. Batch Processing
+- Divides subject links into manageable batches
+- Processes batches concurrently to optimize performance
+- Introduces controlled delays between batches to respect server resources
 
 
 
