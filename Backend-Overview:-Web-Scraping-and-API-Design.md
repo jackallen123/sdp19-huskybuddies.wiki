@@ -264,21 +264,19 @@ Orchestrate a comprehensive scraping process that collects course information fr
 
 
 1. Batch Processing
-- Divides subject links into manageable batches
-- Processes batches concurrently to optimize performance
-- Introduces controlled delays between batches to respect server resources
+  - Divides subject links into manageable batches
+  - Processes batches concurrently to optimize performance
+  - Introduces controlled delays between batches to respect server resources
 
 
 
-2. Concurrency Management  
+2. Concurrency Management
+  - Uses Promise.all() to process multiple subject URLs simultaneously
+  - Limits batch size to prevent excessive concurrent requests
+  - Implements a configurable BATCH_SIZE and BATCH_DELAY
 
-- Uses Promise.all() to process multiple subject URLs simultaneously  
-- Limits batch size to prevent excessive concurrent requests  
-- Implements a configurable BATCH_SIZE and BATCH_DELAY  
 
-
-3. Error Resilience  
-
-- Gracefully handles scenarios where no subject links are found  
-- Continues processing even if individual subject scraping fails  
-- Logs errors without interrupting the entire scraping process  
+3. Error Resilience
+  - Gracefully handles scenarios where no subject links are found
+  - Continues processing even if individual subject scraping fails
+  - Logs errors without interrupting the entire scraping process
