@@ -261,10 +261,15 @@ Orchestrate a comprehensive scraping process that collects course information fr
 - Includes built-in rate limiting to prevent overwhelming the target website  
 
 **Key Components:**  
+
+1. dfg
+* wer
+
 1. Batch Processing  
-  - Divides subject links into manageable batches  
-  - Processes batches concurrently to optimize performance  
-  - Introduces controlled delays between batches to respect server resources  
+- Divides subject links into manageable batches  
+- Processes batches concurrently to optimize performance  
+- Introduces controlled delays between batches to respect server resources  
+
 
 
 2. Concurrency Management  
