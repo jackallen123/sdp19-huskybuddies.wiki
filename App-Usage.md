@@ -145,6 +145,7 @@ Now that the app is up and running with the backend. It is ready for use, here i
    - Select courses and sections to add to your schedule.
    - The app dynamically updates your schedule based on the courses and sections you choose.
 
+---
 <div style="display: flex; gap: 100px;">
   <img src="https://github.com/user-attachments/assets/ab7cf591-f452-494e-a9e0-b52965974656" alt="Home Page" width="175">
   <img src="https://github.com/user-attachments/assets/19093991-1604-4765-8c6e-8e40939a929f" alt="Setting" width="175">
@@ -152,6 +153,8 @@ Now that the app is up and running with the backend. It is ready for use, here i
   <img src="https://github.com/user-attachments/assets/e395b67a-a830-41bb-867d-ad5ce7f83208" alt="Add Course" width="175">
   <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="175">
 </div>
+
+---
 
 ## Student Matching Algorithms
 The app currently has three matching algorithms to help users connect with others based on three shared attributes: `Interests`, `Location`, and `Classes`.
@@ -237,6 +240,15 @@ const toggleBuddy = (studentId) => {
 ```
 
 These matches are viewed in a component that is scrollable with each "Buddy" has a toggle button to match or unmatch.
+
+---
+<div style="display: flex; gap: 100px;">
+  <img src="https://github.com/user-attachments/assets/8cfcbe52-e58e-451a-a672-290da018c5fc" alt="" width="175">
+  <img src="https://github.com/user-attachments/assets/18bbd84c-ba39-41c0-9e3e-8ade40b4cbcb" alt="" width="175">
+  <img src="https://github.com/user-attachments/assets/e5f35a26-13f6-48c2-838c-c53832730349" alt="" width="175">
+</div>
+
+---
 
 ### Data Flow in the App
 - Frontend: 
