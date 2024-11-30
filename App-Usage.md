@@ -3,9 +3,7 @@
 2. [Run the Backend](#run-the-backend)
 3. [How the App Works](#how-the-app-works)
    - [Creating Your Course Schedule](#creating-your-course-schedule)
-   - [Student Matching Page](#student-matching-page)
-   - [Events](#events)
-   - [Messaging](#messaging)
+   - [Student Matching Algorithms](#student-matching-algorithms)
    - [Data Flow in The App](#data-flow-in-the-app)
 4. [Adding New Pages & Navigation](#adding-new-pages--navigation)
 
@@ -124,9 +122,9 @@ This should populate the following message in your terminal: `server running on 
 # How the App Works
 
 ## Overview
-Now that the app is up and running with the backend. It is ready for use, here is a general guide for how users can go about interacting with the app:
+Now that the app is up and running with the backend. It is ready for use, here is a general guide for how users can go about interacting with and understanding the app:
 
-### Creating Your Course Schedule
+## Creating Your Course Schedule
 1. **Open the App on Expo Go**:
    - As seen above, scan the QR code that was on the Expo dashboard using your mobile device.
 
@@ -155,11 +153,90 @@ Now that the app is up and running with the backend. It is ready for use, here i
   <img src="https://github.com/user-attachments/assets/035832a3-09be-4453-a380-c554b1067e93" alt="Selection" width="175">
 </div>
 
-### Student Matching Page
+## Student Matching Algorithms
+The app currently has three matching algorithms to help users connect with others based on three shared attributes: `Interests`, `Location`, and `Classes`.
 
-### Events
+### Current User Data While in Development
+```ts
+// Mock data for student profiles
+const studentProfiles = [
+  { id: '1', name: 'Alice', image: 'https://i.pravatar.cc/150?img=1', classes: ['Math', 'Physics', 'Chemistry'], interests: ['Reading', 'Chess'], location: 'Storrs' },
+  { id: '2', name: 'Bob', image: 'https://i.pravatar.cc/150?img=2', classes: ['Physics', 'Biology', 'English'], interests: ['Sports', 'Music'], location: 'Storrs' },
+  { id: '3', name: 'Charlie', image: 'https://i.pravatar.cc/150?img=3', classes: ['Math', 'Computer Science', 'English'], interests: ['Gaming', 'Coding'], location: 'Storrs' },
+  { id: '4', name: 'Diana', image: 'https://i.pravatar.cc/150?img=4', classes: ['Chemistry', 'Biology', 'Physics'], interests: ['Art', 'Cooking'], location: 'Hartford' },
+  { id: '5', name: 'Eva', image: 'https://i.pravatar.cc/150?img=5', classes: ['Literature', 'History', 'Art'], interests: ['Reading', 'Painting'], location: 'Hartford' },
+];
+```
 
-### Messaging
+### 1. Matching by Interests
+This algorithm matches users who share similar hobbies or interests.
+
+* How It Works:
+  * Each user has a profile where they have selected various interests
+  * Algorithm filters users based on overlapping interests
+
+* `findMatches` function compares user's interests and will return anyone with at least one matching interest as a potential match
+
+```ts
+const filteredMatches = studentProfiles.filter(student => 
+  student.interests.some(int => studentProfiles[0].interests.includes(int))
+  );
+  setMatchedStudents(filteredMatches);
+  };
+```
+
+### 2. Matching by Classes
+This algorithm matches users who have the same classes on their schedule. 
+
+* How It Works:
+  * Each user has a profile where they have added classes to their schedule
+  * Algorithm filters users based on overlapping classes
+
+* `findMatches` function compares user's interests and will return anyone with at least one matching interest as a potential match
+
+```ts
+const filteredMatches = studentProfiles.filter(student => 
+  student.classes.some(cls => studentProfiles[0].classes.includes(cls))
+  );
+  setMatchedStudents(filteredMatches);
+  };
+```
+
+### 3. Matching by Location
+This algorithm matches users based on location (i.e campus only for right now).
+
+* How It Works:
+  * Each user has a profile where they have added what campus they are currently on
+  * Algorithm filters users based on overlapping locations
+
+* `findMatches` function compares user's interests and will return anyone with at least one matching interest as a potential match
+
+```ts
+const filteredMatches = studentProfiles.filter(student => 
+  student.location == studentProfiles[0].location
+  );
+  setMatchedStudents(filteredMatches);
+  };
+```
+
+## Dynamic Buddy List
+
+### Adding/Removing potential matches from your "Buddy List"
+The `toggleBuddy` function will make sure there are no duplicate matches and allows people to match (add to list) and unmatch (remove from list).
+
+```ts
+const toggleBuddy = (studentId) => {
+  const isAlreadyBuddy = buddyList.some(buddy => buddy.id === studentId);
+  if (isAlreadyBuddy) {
+    setBuddyList(buddyList.filter(buddy => buddy.id !== studentId));
+  } else {
+    const studentToAdd = studentProfiles.find(s => s.id === studentId);
+    setBuddyList([...buddyList, studentToAdd]);
+  }
+};
+```
+
+These matches are viewed in a component that is scrollable with each "Buddy" has a toggle button to match or unmatch.
 
 ### Data Flow in the App
 - Frontend: 
