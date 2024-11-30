@@ -223,6 +223,11 @@ export default function YourNewPage({ onBack }: { onBack: () => void }) {
 Now to actually integrate this new page you created:
 
 ### 1. Modify `index.ts` to have a `useState` for moving between the main page and the new page
+To navigate between the main page and your new page, we use `useState` from React. This allows us to simply manage a state that will determine which page to show.
+
+* State Management: `useState` is initialized to `false`, meaning we see the main page. When a navigation trigger (like a button) is pressed, we update the state to true, which will render the new page.
+
+* Back Navigation: The new page receives an `onBack` prop, which is a function that resets the state to `false`, bringing the user back to the main page.
 
 ### 2. Add the navigation logic like so:
 
