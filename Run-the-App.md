@@ -85,9 +85,23 @@ npm install
 
 ### 3. Configure the IP Address
 To ensure the app can access the backend on mobile devices, replace marked areas with your machine's in the following files:
-- `addCourse.tsx`
-- `addSection.tsx`
-- `index.ts`
+- `addCourse.tsx`  *[can be found in ~/components/addCourse.tsx]*
+- `addSection.tsx` *[can be found in ~/components/addSection.tsx]*
+- `index.ts`       *[can be found in ~/backend/index.ts]*
+
+---
+
+<img src="https://github.com/user-attachments/assets/42ab0c16-f9a5-4187-8ef0-1965c6595794" alt="addCourse.tsx" width="500">
+
+---
+
+<img src="https://github.com/user-attachments/assets/f0bca669-aa68-45d2-bb38-08ff07c22abd" alt="addSection.tsx" width="700">
+
+---
+
+<img src="https://github.com/user-attachments/assets/630af5cf-78f9-48ca-a57d-0b2ddd045ef2" alt="index.ts" width="700">
+
+---
 
 To find your local IP address use the following commands:
 - For macOS/Linux: `ifconfig`
@@ -99,6 +113,12 @@ In a separate terminal than the one running `npx expo start`, run the following 
 npx ts-node index.ts
 ```
 This should populate the following message in your terminal: `server running on ...`
+
+---
+
+<img width="748" alt="image" src="https://github.com/user-attachments/assets/1cc06586-e70a-4943-8336-794cb248161b">
+
+---
 
 # How the App Works
 
