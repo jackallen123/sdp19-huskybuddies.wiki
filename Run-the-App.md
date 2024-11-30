@@ -7,6 +7,7 @@
    - [Events](#events)
    - [Messaging](#messaging)
    - [Data Flow in The App](#data-flow-in-the-app)
+4. [Adding New Pages & Navigation](#adding-new-pages--navigation)
 
 # Run the Frontend
 
@@ -168,3 +169,91 @@ Now that the app is up and running with the backend. It is ready for use, here i
 - Backend:
   - Receives request from front-end and fetches the data using web-scraping
   - Responds to front with current course information
+
+# Adding New Pages & Navigation
+
+## Overview
+
+This aspect of the guide walks you through the process of adding new pages to our React Native project and implementing navigation between them correctly. It explains how to:
+
+1. Create a new component page.
+2. Implement navigation logic for toggling between pages.
+
+This guide will allow you to be able to expand the app with new features while maintaining a user-friendly navigation experience.
+
+## Creating a Component Page
+To add a new page to this application:
+
+### 1. Navigate to the `components` folder and create a new file for your page, e.g., YourNewPage.tsx.
+
+### 2. Structure your page to include a back button for navigation:
+
+```ts
+// components/YourNewPage.tsx
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { COLORS } from '@/constants/Colors';
+
+export default function YourNewPage({ onBack }: { onBack: () => void }) {
+  return (
+    <View style={styles.container}>
+      <SafeAreaView edges={['left', 'right']} style={styles.safeArea}>
+        <View style={styles.header}>
+          {/* Back Button */}
+          <TouchableOpacity style={styles.backButton} onPress={onBack}>
+            <Ionicons name="arrow-back" size={24} color={COLORS.UCONN_WHITE} />
+          </TouchableOpacity>
+
+          {/* Header Title */}
+          <View style={styles.headerTextContainer}>
+            <Text style={styles.headerText}>Your Page Title</Text>
+          </View>
+        </View>
+      </SafeAreaView>
+
+      {/* Add your page content here */}
+
+    </View>
+  );
+}
+```
+
+## Importing and Using Your New Page in `index.ts`
+Now to actually integrate this new page you created:
+
+### 1. Modify `index.ts` to have a `useState` for moving between the main page and the new page
+
+### 2. Add the navigation logic like so:
+
+```ts
+// index.ts
+import React from 'react';
+import { View, SafeAreaView } from 'react-native';
+import YourNewPage from '@/components/YourNewPage';
+
+export default function MainPage() {
+  // State to control which page is shown
+  const [showNewPage, setShowNewPage] = React.useState(false);
+
+  // If new page is active, show it
+  if (showNewPage) {
+    return <YourNewPage onBack={() => setShowNewPage(false)} />;
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View>
+        {/*  Add navigation trigger (button, card, etc.) */}
+        <TouchableOpacity
+          style={styles.card}
+          onPress={() => setShowNewPage(true)}
+        >
+          <Text style={styles.cardText}>Go to New Page</Text>
+          <Ionicons name="chevron-forward" size={24} color="black" />
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
+  );
+}
+```
