@@ -276,3 +276,379 @@ Orchestrate a comprehensive scraping process that collects course information fr
     - Gracefully handles scenarios where no subject links are found
     - Continues processing even if individual subject scraping fails
     - Logs errors without interrupting the entire scraping process
+
+```ts
+/**
+ * main function to scrape all courses from UConn catalog
+ * @returns promise resolving to an array of all courses
+ */
+export async function scrapeAllCourses() {
+  try {
+    // get all subject links
+    const subjectLinks = await getSubjectLinks();
+    if (!subjectLinks || subjectLinks.length === 0) {
+      throw new Error("No subject links found.");
+    }
+
+    const allCourses: { code: string; name: string }[] = [];
+    let processedCount = 0;
+    const totalSubjects = subjectLinks.length;
+
+    // process subjects in batches
+    for (let i = 0; i < subjectLinks.length; i += BATCH_SIZE) {
+      // process current batch
+      const batchCourses = await processBatch(subjectLinks, i, BATCH_SIZE);
+      allCourses.push(...batchCourses);
+
+      // update and log process
+      processedCount += Math.min(BATCH_SIZE, subjectLinks.length - i);
+
+      // add delay between batches to prevent overloading
+      if (i + BATCH_SIZE < subjectLinks.length) {
+        await setTimeout(BATCH_DELAY);
+      }
+    }
+
+    return allCourses;
+  } catch (error) {
+    console.error("Error in scrapeAllCourses:", error);
+    throw error;
+  }
+}
+```
+
+#### `fetchCourseSections()`
+
+**Purpose:**  
+Dynamically retrieves detailed section information for a specific course using Puppeteer's browser automation capabilities. This function goes beyond static HTML scraping by interacting with a Javascript-rendered search interface.
+
+**Browser Automation Flow:**  
+1. Launches a headless browser instance using Puppeteer  
+2. Navigates to the course search page on Uconn's catalog  
+3. Programmatically fills out search parameters  
+4. Triggers search and awaits results  
+5. Extract the section-level details using DOM traversal  
+
+**Parsing Strategy:**   
+- Uses `page.evaluate()` to run client-side Javascript for data extraction  
+- Handles complex, nested result structures  
+- Filters out empty or irrelevant section entries  
+
+**Extraction Logic:**  
+- Identifies main course sections using CSS class `result--group-start`  
+- Extracts section number, meeting times, and instructor information  
+- Builds a hierarchical data structure representing a course and its sections  
+
+```ts
+/**
+ * fetches course sections for a specific course
+ * @param courseCode - the course code to fetch sections for
+ * @returns promise resolving to any array of course objects with section information
+ */
+export async function fetchCourseSections(
+  courseCode: string
+): Promise<Course[]> {
+  const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+
+  try {
+    await page.goto("https://catalog.uconn.edu/course-search/");
+
+    // wait for the form to load
+    await page.waitForSelector("#search-form");
+
+    // fills out the search form
+    await page.select("#crit-srcdb", "1248");
+    await page.select("#crit-camp", "STORR@STORRS");
+    await page.select("#crit-coursetype", "coursetype_ugrad");
+    await page.type("#crit-keyword", courseCode);
+
+    // click the search button and wait for results
+    await Promise.all([
+      page.click("#search-button"),
+      page.waitForSelector(".result"),
+    ]);
+
+    // extract section info
+    const sections = await page.evaluate((courseCode) => {
+      const results = Array.from(document.querySelectorAll(".result"));
+      const sections: Course[] = [];
+
+      for (let i = 0; i < results.length; i++) {
+        const result = results[i];
+        const isMainSection = result.classList.contains("result--group-start");
+
+        if (isMainSection) {
+          const courseCodeElement = result.querySelector(".result__code");
+          const titleElement = result.querySelector(".result__title");
+
+          if (
+            courseCodeElement &&
+            courseCodeElement.textContent?.trim() === courseCode
+          ) {
+            const course: Course = {
+              courseCode: courseCodeElement.textContent.trim(),
+              title: titleElement?.textContent?.trim() || "",
+              sections: [],
+            };
+
+            // process main section and subsections
+            for (let j = i; j < results.length; j++) {
+              const sectionResult = results[j];
+              const sectionNumber =
+                sectionResult
+                  .querySelector(".result__flex--3")
+                  ?.textContent?.replace("Section Number:", "")
+                  .trim() || "";
+              const meets =
+                sectionResult
+                  .querySelector(".flex--grow")
+                  ?.textContent?.replace("Meets:", "")
+                  .trim() || "";
+              const instructor =
+                sectionResult
+                  .querySelector(".result__flex--9")
+                  ?.textContent?.replace("Instructor:", "")
+                  .trim() || "";
+
+              course.sections.push({
+                sectionNumber,
+                meets,
+                instructor,
+              });
+
+              if (
+                j + 1 < results.length &&
+                results[j + 1].classList.contains("result--group-start")
+              ) {
+                break;
+              }
+            }
+
+            course.sections = course.sections.filter(section => 
+              section.sectionNumber !== '' || section.meets !== '' || section.instructor !== ''
+            );
+
+            sections.push(course);
+          }
+        }
+      }
+
+      return sections;
+    }, courseCode);
+
+    return sections;
+  } catch (error) {
+    console.error(`Error fetching sections for ${courseCode}:`, error);
+    return [];
+  } finally {
+    await browser.close();
+  }
+}
+```
+
+#### `fetchSectionLocation()`  
+
+**Purpose:**  
+Retrieves the precise location for a specific course section, demonstrates one of the most complex scraping interactions in our backend. Currently, this feature is not being used in the working prototype of our app due to the fact that the wait time is too long and harms the user experience. However, we are keeping this function within the code as we may seek to optimize sometime in the future.  
+
+**Browser Automation Flow:**  
+1. Launches a headless browser instance using Puppeteer  
+2. Navigates to the search page on UConn's catalog  
+3. Fills out the search form with the course's details  
+4. Triggers search and awaits results  
+5. Locates and clicks on the specific course to expand details  
+6. Extracts the room/location information (e.g., MCHU 101)  
+
+```ts
+/**
+ * fetches location for a specific section
+ * @param courseCode - the course code for the section we want the location for
+ * @param sectionNumber - the section number we want the location for
+ * @returns promise resolving to a string of the section's location
+ */
+export async function fetchSectionLocation(courseCode: string, sectionNumber: string): Promise<string | null> {
+  const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+
+  try {
+    await page.goto("https://catalog.uconn.edu/course-search");
+
+    // wait for form to load
+    await page.waitForSelector("#search-form");
+
+    // fill out form
+    await page.select("#crit-srcdb", "1248");
+    await page.select("#crit-camp", "STORRS@STORRS");
+    await page.select("#crit-coursetype", "coursetype_ugrad");
+    await page.type("#crit-keyword", courseCode);
+
+    // click search button and wait for results
+    await Promise.all([
+      page.click("#search-button"),
+      page.waitForSelector(".result")
+    ]);
+
+    // click on the course to open the more detailed panel containing meeting info
+    await Promise.all([
+      page.click(`.result__link[data-group="code:${courseCode}"]`),
+      setTimeout(3000),
+      page.waitForSelector(".course-sections"),
+    ]);
+
+    // find and click on the specific section in order to render the meeting info on the page
+    await page.evaluate((sectionNumber) => {
+      const sectionElements = document.querySelectorAll('.course-section');
+      for (const element of sectionElements) {
+        const sectionText = element.querySelector('.course-section-section')?.textContent;
+        if (sectionText && sectionText.includes(sectionNumber)) {
+          (element as HTMLElement).click();
+          return;
+        }
+      }
+    }, sectionNumber);
+
+    // add delay to allow time for changes to process
+    await setTimeout(1000);
+
+    // extract the location
+    const location = await page.evaluate(() => {
+      const meetElement = document.querySelector('.meet');
+      if (meetElement) {
+        const roomSpan = meetElement.querySelector('.meet-room-1248');
+        if (roomSpan) {
+          return roomSpan.textContent?.trim().replace(/^in\s+/, '') || null;
+        }
+      }
+      return null
+    });
+
+    return location
+  } catch (error) {
+    console.error(`Error fetching location for ${courseCode} section ${sectionNumber}: `, error)
+    return null;
+  } finally {
+    await browser.close();
+  }
+}
+```  
+
+## API Endpoints Overview (`index.ts`)  
+
+### Architecture and Design  
+
+Our Express.js backend provides a RESTful API that serves as the primary interface between our web scraping backend and the mobile application frontend. The API is designed with several key principles:  
+1. **Separation of Concerns**  
+    - Each endpoint represents a distinct data retrieval operation  
+    - Clear, descriptive route paths  
+    - Consistent error handling  
+2. **Performance Considerations**  
+    - Asynchronous request handling  
+    - Efficient error propogation  
+    - Minimal overhead in request processing  
+
+### Endpoint: `/courses` (GET)  
+
+**Purpose:**  
+Retrieves a list of all undergraduate UConn courses offered at Storrs for a specific term (currently Fall 2024)  
+
+**Implementation:**  
+```ts
+app.get('/courses', async (_, res) => {
+    try {
+        const courses = await scrapeAllCourses();
+        res.json(courses)
+    } catch (error) {
+        console.error('Error fetching courses:', error)
+        res.status(500).json({ error: 'Failed to fetch courses' });
+    }
+});
+```  
+
+**Response Structure:**  
+```json
+[
+  {
+    "code": "CSE 2050",
+    "name": "Data Structures and Algorithms"
+  },
+  {
+    "code": "MATH 1132",
+    "name": "Calculus II"
+  },
+]
+```  
+
+### Endpoint: `/sections/:courseCode (GET)  
+
+**Purpose:**  
+Retrieves detailed all section information for a specific course minus location  
+
+**Implementation:**  
+```ts
+app.get('/sections/:courseCode', async (req, res) => {
+    try {
+        const { courseCode } = req.params;
+        const sections = await fetchCourseSections(courseCode);
+        res.json(sections);
+    } catch (error) {
+        console.error(`Error fetching sections for ${req.params.courseCode}:`, error)
+        res.status(500).json({ error: 'Failed to fetch sections' });
+    }
+});
+```  
+
+**Response Structure:**  
+```json
+[
+  {
+    "courseCode": "CSE 2050",
+    "title": "Data Structures and Algorithms",
+    "sections": [
+      {
+        "sectionNumber": "001",
+        "meets": "MWF 10:00-10:50",
+        "instructor": "Dr. Jane Doe"
+      },
+      {
+        "sectionNumber": "002",
+        "meets": "TTh 11:00-12:15",
+        "instructor": "Prof. John Smith"
+      }
+    ]
+  }
+]
+```  
+
+#### Endpoint: `/section-location/:courseCode/:sectionNumber (GET)  
+
+**Purpose:**  
+Retrieves the location for a specific course section  
+
+**Implementation:**  
+```ts
+app.get('/section-location/:courseCode/:sectionNumber', async (req, res) => {
+    try {
+        const {courseCode, sectionNumber } = req.params;
+        const location = await fetchSectionLocation(courseCode, sectionNumber);
+        if (location) {
+            res.json({ location })
+        } else {
+            res.status(404).json({ error: 'Location not found' })
+        }
+    } catch (error) {
+        console.error(`Error fetching location for ${req.params.courseCode} section ${req.params.sectionNumber}:`, error);
+        res.status(500).json({ error: 'Failed to fetch location' });
+    }
+});
+```  
+
+**Response Structure:**  
+```json
+{
+  "location": "MCHU 101"
+}
+```
+
+## Conclusion  
+Our backend architecture represents a sophisticated approach to solving the challenge of dynamically retrieving university course information. By combining web scraping technologies with a robust API design, we've created a flexible, performant system that can adapt to changing data sources and provide real-time course information to our users.
