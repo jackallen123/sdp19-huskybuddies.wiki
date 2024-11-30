@@ -184,7 +184,7 @@ This guide will allow you to be able to expand the app with new features while m
 ## Creating a Component Page
 To add a new page to this application:
 
-### 1. Navigate to the `components` folder and create a new file for your page, e.g., YourNewPage.tsx.
+### 1. Navigate to the `components` folder and create a new file for your page (`components/YourNewPage.tsx`)
 
 ### 2. Structure your page to include a back button for navigation:
 
