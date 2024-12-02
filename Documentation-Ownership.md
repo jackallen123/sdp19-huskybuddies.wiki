@@ -1,7 +1,8 @@
 Documentation Word Count:
 
 - Hanna Hollenbeck 
-    - Configuration - 740 words, Wireframe & App Development - 1342 words
+    - Configuration - 740 words
+    - Wireframe & App Development - 1342 words
 - Anna Abou-Francis 
     - App Usage - 1662 words + pictures
 - Jack Allen
