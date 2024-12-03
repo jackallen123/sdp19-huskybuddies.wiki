@@ -579,7 +579,7 @@ app.get('/courses', async (_, res) => {
 ]
 ```  
 
-### Endpoint: `/sections/:courseCode (GET)  
+### Endpoint: `/sections/:courseCode` (GET)  
 
 **Purpose:**  
 Retrieves detailed all section information for a specific course minus location  
@@ -620,7 +620,7 @@ app.get('/sections/:courseCode', async (req, res) => {
 ]
 ```  
 
-### Endpoint: `/section-location/:courseCode/:sectionNumber (GET)  
+### Endpoint: `/section-location/:courseCode/:sectionNumber` (GET)  
 
 **Purpose:**  
 Retrieves the location for a specific course section  
