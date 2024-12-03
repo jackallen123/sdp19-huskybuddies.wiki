@@ -620,7 +620,7 @@ app.get('/sections/:courseCode', async (req, res) => {
 ]
 ```  
 
-#### Endpoint: `/section-location/:courseCode/:sectionNumber (GET)  
+### Endpoint: `/section-location/:courseCode/:sectionNumber (GET)  
 
 **Purpose:**  
 Retrieves the location for a specific course section  
