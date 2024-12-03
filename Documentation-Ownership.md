@@ -1,4 +1,4 @@
-Documentation Word Count:
+Documentation Authors & Word Count:
 
 - Hanna Hollenbeck 
     - Configuration - 740 words
