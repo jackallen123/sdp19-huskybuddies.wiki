@@ -222,6 +222,12 @@ const filteredMatches = studentProfiles.filter(student =>
   };
 ```
 
+### Future Improvements
+This app is currently in development and you can expect the code and this GitHub Wiki to be changing constantly. Currently some directions we want to go in with the student matching:
+
+* Implementing a way to prioritize specific commonalities with matches (i.e. maybe a certain class is more important to you than how close someone is)
+
+
 ## Dynamic Buddy List
 
 ### Adding/Removing potential matches from your "Buddy List"
