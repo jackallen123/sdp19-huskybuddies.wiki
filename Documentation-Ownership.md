@@ -4,7 +4,7 @@ Documentation Authors & Word Count:
     - Configuration - 740 words
     - Wireframe & App Development - 1342 words
 - Anna Abou-Francis 
-    - App Usage - 1662 words + pictures
+    - App Usage - 1719 words + pictures
 - Jack Allen
     - Backend Overview - 2815 words
 - Alexander Torino
