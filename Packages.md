@@ -172,7 +172,7 @@ SingleChat.tsx:
 
 # a. React & React Native
 
-React is a dependency which Husky Buddies requires to function properly. React is a core library that allows Husky Buddies to be a single-page application with a dynamic user interface. React Native is another core dependency used by Husky Buddies to support mobile application development for iOS and Android devices. Used together, React and React Native support web and mobile development with similar user interface across both platforms. 
+React is a dependency which Husky Buddies requires to function properly. React is a core library that allows Husky Buddies to be a single-page application with a dynamic user interface. React Native is another core dependency used by Husky Buddies to support mobile application development for iOS and Android devices. React relies on dependencies that are specific to web applications while React Native’s dependencies are platform-specific. Used together, React and React Native support web and mobile development with similar user interface across both platforms.
 
 Home page on desktop:
 
@@ -181,11 +181,13 @@ Home page on desktop:
 Home page on mobile:
 
 <img width="300" alt="web" src="https://github.com/user-attachments/assets/1e6cacee-0250-4202-9793-afb453155a86">
+
 # b. Expo
 
-Expo is a dependency which supports react-native to streamline the mobile development process. Expo includes an SDK (Software Development Kit) with integrated components specific to mobile applications. The most advantageous use of Expo for Husky Buddies is the single codebase which can be shared for the development of applications across iOS and Android devices.
+Expo is a dependency which supports react-native to streamline the mobile development process. Expo includes an SDK (Software Development Kit) with integrated components specific to mobile applications. The most advantageous use of Expo for Husky Buddies is the single codebase which can be shared for the development of applications across iOS and Android devices. As such, Expo nullifies the need for two separate codebases that support Husky Buddies on both iOS and Android devices.
 
-Expo Go is used while developing Husky Buddies to actively view updates to the codebase during development. The mobile app allows an instant preview of the application after scanning a QR code. In addition, the Expo CLI can be used to view errors and bugs in real time.
+In addition, Expo Go is a mobile application that is used while developing Husky Buddies. Expo Go allows developers to actively view updates to the codebase during development in real time. For example, The mobile app allows an instant preview of the application after scanning a QR code. Furthermore, the Expo Command Line Interface can be used to view errors and bugs in real time as they occur. The combination of Expo Go and the Expo CLI simplify development of Husky Buddies by enabling multiple developers to simultaneously test and tweak new features without additional configuration. In practice, this efficiency gives way to quick iterations.
+
 
 To initialize the Expo CLI, run the following command,
 
