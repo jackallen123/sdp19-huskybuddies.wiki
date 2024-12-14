@@ -10,5 +10,5 @@ Documentation Authors & Word Count:
 - Alexander Torino
     - Home - 2025 words
 - Tageria Davis
-    - Packages - 1142 words
+    - Packages - 1236 words
     - FAQ - 876 words
