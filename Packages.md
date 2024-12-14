@@ -1,12 +1,12 @@
-## What are packages?
+# What are packages?
 
 A React package is a library or collection of code made up of components, functions, or utilities. A package allows developers to reuse its classes or functions in their React environment to implement new UI behaviors. A large amount of packages are open-source which is ideal for customizing functionality of a package and lowering costs for Husky Buddies.
 
-## What is the difference between package.json and package-lock.json?
+# What is the difference between package.json and package-lock.json?
 
 Package.json and package-lock.json work together to manage project dependencies. 
 
-# A. Package.json
+## A. Package.json
 
 Package.json is the main configuration file for a Node project. It outlines the metadata of a project like name, main, and version. 
 
@@ -73,7 +73,7 @@ Example package-lock.json devDependencies:
 >    "typescript": "~5.3.3"
 >  },
 
-# B. Package-lock.json
+## B. Package-lock.json
 
 Package-lock.json relates dependencies and sub dependencies to a specific version. It “locks” the versions for dependencies so they are consistent through the project environments. This way, each developer uses the same versions of dependencies and prevents unintentional version changes. Even so, feature branches can have slight variations in dependencies. Package-lock.json is automatically updated when a package manager like NPM is used to install, update, or uninstall packages.
 
@@ -168,9 +168,9 @@ SingleChat.tsx:
 >  };
 
 
-## Important Dependencies
+# Important Dependencies
 
-# a. React & React Native
+## a. React & React Native
 
 React is a dependency which Husky Buddies requires to function properly. React is a core library that allows Husky Buddies to be a single-page application with a dynamic user interface. React Native is another core dependency used by Husky Buddies to support mobile application development for iOS and Android devices. React relies on dependencies that are specific to web applications while React Native’s dependencies are platform-specific. Used together, React and React Native support web and mobile development with similar user interface across both platforms.
 
@@ -182,7 +182,7 @@ Home page on mobile:
 
 <img width="300" alt="web" src="https://github.com/user-attachments/assets/1e6cacee-0250-4202-9793-afb453155a86">
 
-# b. Expo
+## b. Expo
 
 Expo is a dependency which supports react-native to streamline the mobile development process. Expo includes an SDK (Software Development Kit) with integrated components specific to mobile applications. The most advantageous use of Expo for Husky Buddies is the single codebase which can be shared for the development of applications across iOS and Android devices. As such, Expo nullifies the need for two separate codebases that support Husky Buddies on both iOS and Android devices.
 
@@ -201,6 +201,6 @@ Expo CLI:
 
 Overall, Expo is ideal for Husky Buddies because it allows rapid prototyping and curtails the need for development using both Xcode and Android Studio.
 
-# c. @react-navigation
+## c. @react-navigation
 react-navigation/native, react-navigation/native-stack, and react-navigation/stack are dependencies which overall handle users’ navigation between pages of Husky Buddies. reactive-navigation/native specifically provides components to manage the navigation bar at the bottom of the application window. react-navigation/native-stack allows faster transition between screens. Lastly, react-navigation/stack grants developers to implement more complex screen transitions.
 
