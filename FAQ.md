@@ -136,7 +136,7 @@ For example, in `package.json`
 
 If the dependency was not correctly installed, you can reinstall by running npm install <dependency>.
 
-# 11. How can I understand what is making my application malfunction?
+# 12. How can I understand what is making my application malfunction?
 
 After launching the app, check error messages in the Expo CLI as well as the Expo Debugger. The Expo Debugger includes information about warnings and runtime errors.
 
