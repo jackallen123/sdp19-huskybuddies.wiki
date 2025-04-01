@@ -4,11 +4,17 @@ This page is to explain how our files and folders are setup and to walkthrough e
 
 ## Getting Started
 
-When you first download the HuskyBuddies GitHub project, sdp19-huskybuddies, you should see a folder called "HuskyBuddies" which contains the app itself and all of its folders and files. You will also see a ".expo" folder, "README.md" file, and "package-lock.json" file. The folder is there because this is an expo project. The first file is just to explain how to add, set-up, and a blurb on what the app is about. The second file is to lock in the versions of packages and dependencies of the app.
+When you first download the HuskyBuddies GitHub project, sdp19-huskybuddies, you should see a folder called "HuskyBuddies" which contains the app itself and all of its folders and files. You will also see a "README.md" file, this will explain how to add, set-up, and a blurb on what the app is about. 
 
 ## HuskyBuddies Folder
 
-After opening the HuskyBuddies folder you should see the following folders: ".expo", "app", "assets", "backend", "components", "constants", "node_modules" and "utils" . We will walkthrough each of these folders together except the expo as this is the same deal as previously stated and the "node_modules" folderas it just holds the dependencies for the app. As for the files you should see ".gitignore", "app.json", "babel.config.js", "expo-env.d.ts", "package-lock.json", "package.json", "README.md", and "tsconfig.json". The ".gitignore" file is a file made in git repositories to ignore files that are not currently being used in the project. The "app.json" file is used to store and communicate data objects within the app. The "babel.config.js" file is used to allow the app to work on mobile devices. The "expo-env.d.ts" file is to store variables but we have not used it in our project. The "package-lock.json" file is the same deal as previously stated. The "package.json" fie is part of the react project files, similar to the "package-lock.json" file. The "README.md" file is the same deal as previously stated but for expo. The "tsconfig.json" file is a configuration file for typescript projects which is what the project is mainly coded in.
+After opening the HuskyBuddies folder you should see the following folders: ".expo", "api", "app", "assets", "backend", "components", "constants", "context", "node_modules", "themes", and "utils". We will walkthrough each of these folders together after going through the files. As for the files you should see there will be: ".env", "app.config.js", "babel.config.js", "expo-env.d.ts", "package-lock.json", "package.json", and "tsconfig.json". The ".env" and "app.config.js" are files made to help streamline the setup of the backend component, firebase, between all developers of Husky Buddies. The "babel.config.js" file is used to allow the app to work on mobile devices. The "expo-env.d.ts" file is to store variables but we have not used it in our project. The "package-lock.json" file locks the current dependencies, keeping the state of the app consistent for all users. The "package.json" fie is part of the react project files, acting similar to the "package-lock.json" file. The "tsconfig.json" file is a configuration file for typescript projects which is what the project is mainly coded in.
+
+## Expo Folder 
+This folder holds the dependencies for the app.
+
+## Api Folder 
+This folder holds the depend
 
 ## App Folder
 
