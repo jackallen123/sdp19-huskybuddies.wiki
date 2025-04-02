@@ -28,7 +28,7 @@ This folder contains two folders: "fonts" and "images". These folders store the 
 
 ## Backend Folder
 
-This folder contains all of the necessities to run the backend for the app. This would contain things like pulling the classes for the "Manage Courses" feature on the settings page or web scraping. We also store the data for each user in this folder. That way all users will be able to access their saved information such as buddies or profile even after they log out.
+This folder contains all of the necessities to run the backend for the app which are stored in the "firebase" folder. This includes the backend calls for each of our pages and connects it with our database. We also store the data we used as a "mock" database when initially planning the layout of our database in this folder under the "data" folder. This folder overall is important by giving important features to users such as the ability it will allow them to access their saved information buddies or profile after they log out.
 
 ## Components Folder
 
