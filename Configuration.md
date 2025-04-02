@@ -16,7 +16,7 @@ This folder holds the dependencies for the app.
 
 ## Api Folder 
 
-This folder holds functions for the course selection function on the settings page for the backend of the app.
+This folder holds functions for pulling the classes for the "Manage Courses" feature on the settings page during backend use of the app.
 
 ## App Folder
 
