@@ -10,15 +10,17 @@ When you first download the HuskyBuddies GitHub project, sdp19-huskybuddies, you
 
 After opening the HuskyBuddies folder you should see the following folders: ".expo", "api", "app", "assets", "backend", "components", "constants", "context", "node_modules", "themes", and "utils". We will walkthrough each of these folders together after going through the files. As for the files you should see there will be: ".env", "app.config.js", "babel.config.js", "expo-env.d.ts", "package-lock.json", "package.json", and "tsconfig.json". The ".env" and "app.config.js" are files made to help streamline the setup of the backend component, firebase, between all developers of Husky Buddies. The "babel.config.js" file is used to allow the app to work on mobile devices. The "expo-env.d.ts" file is to store variables but we have not used it in our project. The "package-lock.json" file locks the current dependencies, keeping the state of the app consistent for all users. The "package.json" fie is part of the react project files, acting similar to the "package-lock.json" file. The "tsconfig.json" file is a configuration file for typescript projects which is what the project is mainly coded in.
 
-## Expo Folder 
+## .Expo Folder 
+
 This folder holds the dependencies for the app.
 
 ## Api Folder 
-This folder holds the depend
+
+This folder holds functions for the course selection function on the settings page for the backend of the app.
 
 ## App Folder
 
-As you could guess, here is where most of our app lives and accesses other parts of the app. Within the app folder is the screens folder, if you open it you can see how each one of our main app pages,"Home", "Message", "Matching","Events" & "Settings" are created. Four of our five members took on one of these screens to make. While the other took the one on the one outside of the screens folder is where the log-in page and other pages are located. 
+As you could guess, here is where most of our app lives and accesses other parts of the app. Within the app folder is the "screens" folder, if you open it you can see how each one of our main app pages, "Home", "Messages", "Matching","Scheduler" & "Settings" are created. Each of our five members took on one of these screens to make. Another member also worked on the layout of the pages and the log-in page which are the files "_layout" and "index" respectively. 
 
 ## Assets Folder
 
