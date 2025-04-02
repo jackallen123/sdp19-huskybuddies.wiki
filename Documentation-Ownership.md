@@ -1,14 +1,14 @@
-Documentation Authors & Word Count:
+Documentation Authors:
 
 - Hanna Hollenbeck 
-    - Configuration - 740 words (Updated 4/1)
-    - Wireframe & App Development - 1342 words (need to start)
+    - Configuration (Updated 4/1)
+    - Wireframe & App Development (need to start)
 - Anna Abou-Francis 
-    - App Usage - 1719 words + pictures
+    - App Usage (need to start)
 - Jack Allen
-    - Backend Overview - 2815 words
+    - Backend Overview (need to start)
 - Alexander Torino
-    - Home - 2025 words
+    - Home (need to start)
 - Tageria Davis
-    - Packages - 1236 words
-    - FAQ - 876 words
+    - Packages (need to start)
+    - FAQ (need to start)
