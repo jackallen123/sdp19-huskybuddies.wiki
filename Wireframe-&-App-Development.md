@@ -50,7 +50,7 @@ Final:
 
 <img src="https://github.com/user-attachments/assets/dd8912e1-c169-4447-bc15-614e11cc35c1" alt="drawing" width="300" height="450"/>
 <br/><br/>
-The matching page was another page that experienced a lot of change. Though the idea and content are similar, the layout was redesigned to be more user friendly. We also wanted to change the filters and replaced location with our "Study Preferences" filter. We also added another filter to see all current users as well. 
+The matching page was another page that experienced a lot of change. Though the idea and content are similar, the layout was redesigned to be more user friendly. We also wanted to change the filters and replaced location with our "Study Preferences" filter. We also added another filter to see all current users as well. The recent buddies section was also moved to the home page as well.
 
 ## Events
 Wireframe:
