@@ -23,8 +23,9 @@ Wireframe:
 
 Final:
 
-<img src="https://github.com/user-attachments/assets/a262b0aa-40e7-42d8-a384-ab6250dd8238" alt="drawing" width="300" height="450"/>
-<br/><br/>
+<img src="https://github.com/user-attachments/assets/a5e5d667-4ec1-4f97-a4ec-cf1be6b11023" alt="drawing" width="300" height="450"/>
+<br/><br/> 
+
 The home page was probably the one that went through the most amount of changes. Initially we wanted to have this page be a user set-up page where they could add their profile picture, change their name, add their classes and many other features. However as we continued to develop the app we felt that the page could be better utilized as a home page. This could give the user a quick taste of the entire app in one page while also displaying their most important information, such as upcoming events or new buddies. We then decided to move the user set-up to the settings page instead. Since the app is also geared toward freshmen we also thought it would be helpful to add resources to the header of this page which leads to the websites when clicked. We included important academic and non academic resources.
 
 ## Messaging 
@@ -69,9 +70,9 @@ Wireframe:
 
 Final:
 
-<img src="https://github.com/user-attachments/assets/837bec27-6a65-4226-82b5-4c70f206f0c0" width="300" height="450"/>
+<img src="https://github.com/user-attachments/assets/60857434-ea11-4b4a-9371-fa142d6ab0a1" width="300" height="450"/>
 <br/><br/>
-As you can see on the settings page, the edit profile was moved here and most of the other original features still remain. Some other features that were added were "Manage Courses" and "Enable Notifications". We added the courses scheduling functionality to the final app as we wanted it to be easier for students to plan out their study events. By adding this feature it would allow them to make their school schedule in the app, so they wouldn't have to leave and log into HuskyCT or student administration to see their schedule. Instead they would be able to plan all academic needs right within the app. Similarly to the study scheduler issue, notifications were something we wanted to implement that weren't in the original wireframe so we thought that functionality would be best here.
+As you can see on the settings page, the edit profile was moved here and most of the other original features still remain. Another feature that was added was "Manage Courses". We added the courses scheduling functionality to the final app as we wanted it to be easier for students to plan out their study events. By adding this feature it would allow them to make their school schedule in the app, so they wouldn't have to leave and log into HuskyCT or student administration to see their schedule. Instead they would be able to plan all academic needs right within the app. Though we initially wanted notifications, they were not something we could get running in a timely manner for free.
 
 ## Overall Design 
 When picking the name of our app, we wanted to have affiliation with University of Connecticut (UConn) without running into legal complications as our app wasn't technically approved by the university. This caused us to arrive at the name "Husky Buddies" as UConn students refer to themselves as "huskies" and we thought the "buddies" part of the name to be intuitive. This let students know what our app was about without dealing with any of the legalities. Similarly, since UConn is quite famous due to their basketball reputation, their logo and use of it had a lot of restrictions. In order to get this project done on time, we couldn't wait on finding the proper people and getting approvals for logo use so we did the next best thing, color matching with the logo. We used the following website (https://teamcolorcodes.com/connecticut-huskies-colors/) to get the exact hex codes to use in our app. These colors were pre-set in our app and were used throughout the pages of the app for consistently. Following the flow, we also made sure to keep all the text matching, font, headers, buttons, and all other features consistent for a smooth overall feel to our app. We also added a navigation bar at the bottom of the app to allow accessibility to all the pages. Since our app is mainly about our "buddy" matching component, we decided to place that in the middle.
