@@ -2,7 +2,7 @@ Documentation Authors:
 
 - Hanna Hollenbeck 
     - Configuration (Updated 4/1)
-    - Wireframe & App Development (need to start)
+    - Wireframe & App Development (4/12)
 - Anna Abou-Francis 
     - App Usage (need to start)
 - Jack Allen
