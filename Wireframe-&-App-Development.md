@@ -48,9 +48,9 @@ Wireframe:
 
 Final:
 
-<img src="https://github.com/user-attachments/assets/c00de017-ae09-4857-b10e-e3d3bb7741af" alt="drawing" width="300" height="450"/>
+<img src="https://github.com/user-attachments/assets/dd8912e1-c169-4447-bc15-614e11cc35c1" alt="drawing" width="300" height="450"/>
 <br/><br/>
-Overall the matching page also stayed similar to the original design with a few tweaks. When looking for matches we thought it would be helpful for the user to see their profile. This would allow the user to quickly see what they put in their profile and what they were being matched on. We also thought it would be helpful to see both their recent matches and full match list. Since there was more being added to this page, to free up some space the match buttons were put horizontally in a navigation bar as opposed to vertically in the wireframe. To save additional space with the new layout, the images were removed as well.
+The matching page was another page that experienced a lot of change. Though the idea and content are similar, the layout was redesigned to be more user friendly. We also wanted to change the filters and replaced location with our "Study Preferences" filter. We also added another filter to see all current users as well. 
 
 ## Events
 Wireframe:
