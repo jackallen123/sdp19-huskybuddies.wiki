@@ -645,20 +645,242 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 - Returns appropriate error responses for invalid requests
 - Handles edge cases gracefully
 
-## Firebase Integration
+## Firebase Implementation
 
-The Firebase integration represents a crucial enhancement to our backend architecture, providing both caching and data persistence services. The Firebase Firestore database serves as a fast, reliable caching layer between our web scraping operations and API consumers, significantly improving application performance.
+Our application leverages Firebase as a comprehensive backend-as-a-service platform to handle authentication, data storage, and caching. The Firebase integration is organized into several specialized modules, each with a specific responsibility in the system architecture. This modular approach enhances maintainability, separates concerns, and allows for specialized handling of client-side versus server-side Firebase operations.
 
-**Key Firebase Functions:**
+### File Structure Overview
 
-1. `getGlobalCourses()`: Retrieves cached course data if available
-2. `storeGlobalCourses()`: Stores freshly scraped course data for future requests
-3. `getGlobalSections()`: Retrieves cached section data for a specific course code
-4. `storeGlobalSections()`: Stores freshly scraped section data for a specific course
+The Firebase implementation is divided into five key files:
 
-**Caching Strategy:**
+1. **`firebase/firebaseConfig.js`**: Core configuration that establishes the connection between our application and Firebase services
+2. **`firebase/authService.js`**: Authentication service functions for user management
+3. **`firebase/firestoreService.js`**: Database interaction functions organized by application pages
+4. **`firebase/serverService.js`**: Specialized database functions for serverless backend operations
+5. **`firebase/serverConfig.js`**: Configuration specific to our deployed serverless backend
 
-Our implementation uses a time-based cache invalidation approach. When fresh data is fetched through web scraping, it is stored in Firebase with a timestamp. Subsequent requests first check if cached data exists and is still valid before initiating resource-intensive scraping operations.
+This separation provides a clean architecture that isolates different Firebase functionalities and optimizes for both client and server environments.
+
+### Authentication Service (`authService.js`)
+
+The authentication service manages all user-related operations, providing a secure and seamless authentication experience. This module abstracts away the complexity of Firebase Authentication and offers a simple interface for the rest of the application.
+
+#### Key Features:
+
+- **User Registration**: Creation of new user accounts with email and password
+- **User Authentication**: Login functionality with multiple providers (email/password, Google, etc.)
+- **Session Management**: Maintaining user sessions and handling authentication state
+- **Security Rules Integration**: Works in conjunction with Firebase security rules to ensure data access control
+- **Profile Management**: Updates to user profiles and account settings
+
+### Firebase Configuration (`firebaseConfig.js`)
+
+This module serves as the entry point for Firebase integration on the client side. It initializes the Firebase SDK and exports configured instances of Firebase services that can be imported throughout the application.
+
+#### Implementation:
+
+```javascript
+// Firebase app initialization with environment variables
+const firebaseConfig = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Export configured service instances
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const storage = getStorage(app);
+```
+
+### Firestore Services (`firestoreService.js`)
+
+The `firestoreService.js` file contains the majority of our database interaction logic, organized by application pages for clarity and maintainability. Each section contains specialized functions that handle data operations for specific features of the application.
+
+#### Example Functions:
+
+```javascript
+/*
+ * COURSE DB INTERACTIONS
+ */
+
+/**
+ * Stores a new course in Firestore under the user's document
+ * @param {string} userId - ID of the user
+ * @param {Course} course - The course to be stored
+ */
+export const storeCourse = async (userId, course) => {
+  try {
+    const userCoursesRef = doc(db, "users", userId, "courses", course.id)
+
+    // fetch existing courses to help determine unique color
+    const coursesSnapshot = await getDocs(collection(db, "users", userId, "courses"))
+    const existingCourses = coursesSnapshot.docs.map((doc) => doc.data())
+
+    // assign a unique color
+    const usedColors = existingCourses.map((course) => course.color)
+    course.color = getNextColor(usedColors)
+
+    await setDoc(userCoursesRef, course)
+  } catch (error) {
+    console.error("Error storing course:", error)
+  }
+}
+
+/**
+ * Retrieves all stored courses for a specific user
+ * @param {string} userId - ID of the user
+ * @returns {Promise<Course[]>} - An array of courses
+ */
+export const getAllCourses = async (userId) => {
+  try {
+    const coursesSnapshot = await getDocs(collection(db, "users", userId, "courses"))
+
+    return coursesSnapshot.docs.map((doc) => {
+      const data = doc.data()
+
+      return {
+        id: doc.id,
+        name: data.name || "",
+        section: data.section || "",
+        days: data.days || [],
+        startTime: data.startTime || "",
+        endTime: data.endTime || "",
+        color: data.color || "#FFFFFF",
+      }
+    })
+  } catch (error) {
+    console.error("Error retrieving courses:", error)
+    return []
+  }
+}
+```
+
+### Server Services (`serverService.js`)
+
+The server services module contains specialized functions designed specifically for our serverless backend environment. This separation is necessary because serverless functions require different initialization patterns and authentication methods compared to client-side code.
+
+#### Key Functions:
+
+##### Cache Management
+```javascript
+// Get cached course data
+export async function getGlobalCourses() {
+  try {
+    const courseRef = doc(db, "globalData", "courses");
+    const courseDoc = await getDoc(courseRef);
+    
+    if (courseDoc.exists()) {
+      const { data, timestamp } = courseDoc.data();
+      // Check if cache is still valid (less than 24 hours old)
+      const cacheAge = Date.now() - timestamp;
+      if (cacheAge < 24 * 60 * 60 * 1000) {
+        return data;
+      }
+    }
+    return null;
+  } catch (error) {
+    console.error("Error fetching global courses:", error);
+    return null;
+  }
+}
+
+// Store fresh course data
+export async function storeGlobalCourses(courses) {
+  try {
+    const courseRef = doc(db, "globalData", "courses");
+    await setDoc(courseRef, {
+      data: courses,
+      timestamp: Date.now()
+    });
+    return true;
+  } catch (error) {
+    console.error("Error storing global courses:", error);
+    return false;
+  }
+}
+```
+
+##### Section Data Management
+```javascript
+// Get cached section data for a specific course
+export async function getGlobalSections(courseCode) {
+  try {
+    const sectionRef = doc(db, "sections", courseCode);
+    const sectionDoc = await getDoc(sectionRef);
+    
+    if (sectionDoc.exists()) {
+      const { data, timestamp } = sectionDoc.data();
+      // Check if cache is still valid (less than 24 hours old)
+      const cacheAge = Date.now() - timestamp;
+      if (cacheAge < 24 * 60 * 60 * 1000) {
+        return data;
+      }
+    }
+    return null;
+  } catch (error) {
+    console.error(`Error fetching sections for ${courseCode}:`, error);
+    return null;
+  }
+}
+
+// Store fresh section data
+export async function storeGlobalSections(courseCode, sections) {
+  try {
+    const sectionRef = doc(db, "sections", courseCode);
+    await setDoc(sectionRef, {
+      data: sections,
+      timestamp: Date.now()
+    });
+    return true;
+  } catch (error) {
+    console.error(`Error storing sections for ${courseCode}:`, error);
+    return false;
+  }
+}
+```
+
+### Server Configuration (`serverConfig.js`)
+
+The server configuration module initializes Firebase specifically for our serverless environment, using server-side environment variables and appropriate initialization patterns.
+
+#### Implementation:
+
+```javascript
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+
+// Initialize Firebase Admin SDK for server environment
+const app = !admin.apps.length 
+  ? initializeApp({
+      credential: cert({
+        projectId: process.env.FIREBASE_PROJECT_ID,
+        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+        privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+      }),
+    }) 
+  : admin.app();
+
+// Export configured Firestore instance for server use
+const db = getFirestore(app);
+export { db };
+```
+
+### Integration with Web Scraping and API
+
+The Firebase implementation seamlessly integrates with our web scraping functionality and serverless API:
+
+1. **Caching Mechanism**: When the API receives a request for course or section data, it first checks Firebase for valid cached data before initiating resource-intensive web scraping operations.
+
+2. **Data Persistence**: Fresh data retrieved through web scraping is stored in Firebase with timestamps, allowing for time-based cache invalidation.
+
+3. **Client-Server Communication**: The client-side application interacts with Firebase directly for user-specific data, while course and section data comes through our serverless API, creating a hybrid approach that maximizes efficiency.
 
 ## Conclusion  
 
