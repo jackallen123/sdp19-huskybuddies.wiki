@@ -1,4 +1,4 @@
-# Backend Overview: Web Scraping and API Design
+# Backend Overview: Web Scraping | Firebase | Vercel
 
 This page provides a comprehensive overview of the backend functionality for our mobile application. It focuses on the web scraping implementation, API design, and utility scripts that support the integration between the frontend and backend. This documentation is intended to give developers a deep understanding of the decisions made, the tools used, and how each part of the backend contributes to the overall project.
 
