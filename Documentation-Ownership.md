@@ -6,7 +6,8 @@ Documentation Authors:
 - Anna Abou-Francis 
     - App Usage (need to start)
 - Jack Allen
-    - Backend Overview (need to start)
+    - Backend Overview (Updated 4/16)
+    - Added new deployed backend details & firebase details to `Backend Overview`
 - Alexander Torino
     - Home (need to start)
 - Tageria Davis
