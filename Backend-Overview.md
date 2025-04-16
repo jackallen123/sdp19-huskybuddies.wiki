@@ -680,23 +680,33 @@ This module serves as the entry point for Firebase integration on the client sid
 #### Implementation:
 
 ```javascript
-// Firebase app initialization with environment variables
+import { initializeApp } from "firebase/app";
+import { initializeAuth, getReactNativePersistence } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import Constants from "expo-constants";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
+  apiKey: Constants.expoConfig?.extra?.FIREBASE_API_KEY,
+  authDomain: Constants.expoConfig?.extra?.FIREBASE_AUTH_DOMAIN,
+  projectId: Constants.expoConfig?.extra?.FIREBASE_PROJECT_ID,
+  storageBucket: Constants.expoConfig?.extra?.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: Constants.expoConfig?.extra?.FIREBASE_MESSAGING_SENDER_ID,
+  appId: Constants.expoConfig?.extra?.FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
+// initialize Firebase app
 const app = initializeApp(firebaseConfig);
 
-// Export configured service instances
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
+// initialize Firebase Auth with persistence (AsyncStorage)
+const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage)
+});
+
+// initialize Firestore
+const db = getFirestore(app);
+
+export { auth, db };
 ```
 
 ### Firestore Services (`firestoreService.js`)
@@ -770,80 +780,150 @@ The server services module contains specialized functions designed specifically 
 
 ##### Cache Management
 ```javascript
-// Get cached course data
-export async function getGlobalCourses() {
+/**
+ * Retrieves courses from global cache only if they exist & are fresh
+ * @param {number} maxAgeInHours - max age of cache before considered stale
+ * @returns {Promise<Object|null>} - The cached courses or null if not found/stale
+ */
+export const getGlobalCourses = async (maxAgeInHours = 168) => {
   try {
-    const courseRef = doc(db, "globalData", "courses");
-    const courseDoc = await getDoc(courseRef);
-    
-    if (courseDoc.exists()) {
-      const { data, timestamp } = courseDoc.data();
-      // Check if cache is still valid (less than 24 hours old)
-      const cacheAge = Date.now() - timestamp;
-      if (cacheAge < 24 * 60 * 60 * 1000) {
-        return data;
+    const globalCacheRef = doc(db, "globalCache", "courses");
+    const cacheDoc = await getDoc(globalCacheRef);
+
+    if (cacheDoc.exists()) {
+      // get the data
+      const cacheData = cacheDoc.data();
+
+      // get when courses were last updated
+      const lastUpdated = cacheData.lastUpdated.toDate();
+
+      // get current time
+      const now = new Date();
+
+      // get age of course data
+      const ageInHours = (now - lastUpdated) / (1000 * 60 * 60);
+
+      // check if cache is fresh
+      if (ageInHours < maxAgeInHours) {
+        console.log(
+          `Using cached courses (${ageInHours.toFixed(2)} hours old)`
+        );
+        return cacheData.data;
+      } else {
+        console.log(`Cache is stale (${ageInHours.toFixed(2)} hours old)`);
+        return null;
       }
     }
     return null;
   } catch (error) {
-    console.error("Error fetching global courses:", error);
+    console.error("Error getting courses from global cache", error);
     return null;
   }
-}
+};
 
-// Store fresh course data
-export async function storeGlobalCourses(courses) {
+/**
+ * Stores courses in the global cache
+ * @param {Array} courses - Array of courses to cache
+ */
+export const storeGlobalCourses = async (courses) => {
   try {
-    const courseRef = doc(db, "globalData", "courses");
-    await setDoc(courseRef, {
+    // store courses w/ timestamp
+    const globalCacheRef = doc(db, "globalCache", "courses");
+    await setDoc(globalCacheRef, {
       data: courses,
-      timestamp: Date.now()
+      lastUpdated: Timestamp.now(),
     });
-    return true;
+    console.log(`Cached ${courses.length} courses in global cache`);
   } catch (error) {
-    console.error("Error storing global courses:", error);
-    return false;
+    console.error("Error storing courses in global cache:", error);
+    throw error;
   }
-}
+};
 ```
 
 ##### Section Data Management
 ```javascript
-// Get cached section data for a specific course
-export async function getGlobalSections(courseCode) {
+/**
+ * Retrieves course sections from the global cache if they exist and are fresh
+ * @param {string} courseCode - The course code to retrieve sections for
+ * @param {number} maxAgeInHours - Maximum age of cache in hours before considered stale
+ * @returns {Promise<Object|null>} - The cached sections or null if not found/stale
+ */
+export const getGlobalSections = async (courseCode, maxAgeInHours = 24) => {
   try {
-    const sectionRef = doc(db, "sections", courseCode);
-    const sectionDoc = await getDoc(sectionRef);
-    
-    if (sectionDoc.exists()) {
-      const { data, timestamp } = sectionDoc.data();
-      // Check if cache is still valid (less than 24 hours old)
-      const cacheAge = Date.now() - timestamp;
-      if (cacheAge < 24 * 60 * 60 * 1000) {
-        return data;
+    const globalSectionRef = doc(
+      db,
+      "globalCache",
+      "sections",
+      courseCode,
+      "data"
+    );
+    const cacheDoc = await getDoc(globalSectionRef);
+
+    if (cacheDoc.exists()) {
+      // get the data
+      const cacheData = cacheDoc.data();
+
+      // get when sections were last updated
+      const lastUpdated = cacheData.lastUpdated.toDate();
+
+      // get current time
+      const now = new Date();
+
+      // get age of section data
+      const ageInHours = (now - lastUpdated) / (1000 * 60 * 60);
+
+      // check if cache is fresh
+      if (ageInHours < maxAgeInHours) {
+        console.log(
+          `Using cached sections for ${courseCode} (${ageInHours.toFixed(
+            2
+          )} hours old)`
+        );
+        return cacheData.data;
+      } else {
+        console.log(`Cache is stale (${ageInHours.toFixed(2)} hours old)`);
+        return null;
       }
     }
     return null;
   } catch (error) {
-    console.error(`Error fetching sections for ${courseCode}:`, error);
+    console.error(
+      `Error getting sections for ${courseCode} from global cache:`,
+      error
+    );
     return null;
   }
-}
+};
 
-// Store fresh section data
-export async function storeGlobalSections(courseCode, sections) {
+/**
+ * Stores course sections in the global cache
+ * @param {string} courseCode - The course code
+ * @param {Array} sections - Array of section objects
+ */
+export const storeGlobalSections = async (courseCode, sections) => {
   try {
-    const sectionRef = doc(db, "sections", courseCode);
-    await setDoc(sectionRef, {
+    // store sections w/ timestamp
+    const globalSectionRef = doc(
+      db,
+      "globalCache",
+      "sections",
+      courseCode,
+      "data"
+    );
+    await setDoc(globalSectionRef, {
       data: sections,
-      timestamp: Date.now()
+      lastUpdated: Timestamp.now(),
     });
-    return true;
+    console.log(`Cached ${sections.length} sections for ${courseCode}`);
   } catch (error) {
-    console.error(`Error storing sections for ${courseCode}:`, error);
-    return false;
+    console.error(
+      `Error storing sections for ${courseCode} in global cache:`,
+      error
+    );
+    throw error;
   }
-}
+};
 ```
 
 ### Server Configuration (`serverConfig.js`)
@@ -853,23 +933,23 @@ The server configuration module initializes Firebase specifically for our server
 #### Implementation:
 
 ```javascript
-import { initializeApp, cert } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+const { initializeApp } = require("firebase/app");
+const { getFirestore } = require("firebase/firestore");
 
-// Initialize Firebase Admin SDK for server environment
-const app = !admin.apps.length 
-  ? initializeApp({
-      credential: cert({
-        projectId: process.env.FIREBASE_PROJECT_ID,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
-      }),
-    }) 
-  : admin.app();
+// these will be fetched from vercel secrets
+const firebaseConfig = {
+  apiKey: process.env.FIREBASE_API_KEY,
+  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.FIREBASE_APP_ID,
+};
 
-// Export configured Firestore instance for server use
+const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-export { db };
+
+module.exports = { db };
 ```
 
 ### Integration with Web Scraping and API
