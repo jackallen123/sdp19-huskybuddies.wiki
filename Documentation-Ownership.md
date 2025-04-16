@@ -7,7 +7,7 @@ Documentation Authors:
     - App Usage (need to start)
 - Jack Allen
     - Backend Overview (Updated 4/16)
-    - Added new deployed backend details & firebase details to `Backend Overview`
+    - Added new deployed backend details & firebase details to [Backend Overview](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview)
 - Alexander Torino
     - Home (need to start)
 - Tageria Davis
