@@ -82,7 +82,7 @@ cd ./HuskyBuddies/backend
 npm install
 ```
 
-### 3. Configure the IP Address
+### 3. Configure the IP Address [DEPRECATED - NO LONGER NEED TO SET IP]
 To ensure the app can access the backend on mobile devices, replace marked areas with your machine's in the following files:
 - `addCourse.tsx`  *[can be found in ~/components/addCourse.tsx]*
 - `addSection.tsx` *[can be found in ~/components/addSection.tsx]*
