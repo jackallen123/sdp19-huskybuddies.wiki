@@ -106,7 +106,7 @@ To find your local IP address use the following commands:
 - For macOS/Linux: `ifconfig`
 - For Windows: `ipconfig`
 
-### 4. Start Running the Backend Server
+### 4. Start Running the Backend Server [DEPRECATED - NO LONGER NEED TO RUN BACKEND SEPARATELY]
 In a separate terminal than the one running `npx expo start`, run the following command:
 ```bash
 npx ts-node index.ts
