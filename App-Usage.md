@@ -1,6 +1,7 @@
 # Contents
 1. [Run the Frontend](#run-the-frontend)
 2. [Run the Backend](#run-the-backend)
+   - [Firestore Data Model](#firestore-data-model)
 3. [How the App Works](#how-the-app-works)
    - [Logging In & Profile Setup](#logging-in--profile-setup)
    - [Creating Your Course Schedule](#creating-your-course-schedule)
@@ -134,6 +135,59 @@ This should populate the following message in your terminal: `server running on 
 <img width="748" alt="image" src="https://github.com/user-attachments/assets/1cc06586-e70a-4943-8336-794cb248161b">
 
 ---
+
+## Firestore Data Model
+
+Our app uses Firestore with a small number of top‑level collections, and each user document under `users` has just three subcollections:
+
+### Root-level Collections
+- **`users`**  
+  Holds one document per user, keyed by their UID.  
+- **`friendRequests/{requestId}`**  
+  Pending friend‑request docs with fields `{ from, to, status }`.
+  - _Helpers_: `sendFriendRequest(...)`, `getIncomingFriendRequests(uid)`, `getOutgoingFriendRequests(uid)`, `acceptFriendRequest(...)`, `rejectFriendRequest(...)`, `cancelFriendRequest(...)`  
+- **`globalCache`**  
+  Holds courses and sections that are being cached with fields `{code, name}`.  
+- **`groups`**  
+  Group chat metadata [work in progress].  
+- **`messages`**  
+  All direct‑message docs, each with:
+  ```json
+  {
+    "senderId": "string",
+    "receiverId": "string",
+    "messageContent": "string",
+    "timestamp": "Timestamp"
+  }
+  ```
+  - _Helpers_: `sendMessage(...)`, `getMessages(currentUid, otherUid, callback)`, `deleteMessage(messageId)`
+
+### `users/{uid}`  
+Each user document lives at `users/{uid}` and has these **subcollections**:
+
+- **`userProfile/profile`**  
+  Stores name, commuter toggle, profilePicture URL, studyPreferences, interests, major, clubs, socialMediaLinks, etc.  
+  - _Helpers_: `getUserProfile(uid)`, `updateUserProfile(uid, data)`, `updateProfilePicture(uid, url)`
+
+- **`settings/settings`**  
+  Stores UI settings like darkModeEnabled, textSize, notificationsEnabled.  
+  - _Helpers_: `getUserSettings(uid)`, `updateUserSettings(uid, newSettings)`
+
+- **`courses/{courseId}`**  
+  Stores all courses the user has added, including section, days, times, and a unique color.  
+  - _Helpers_: `storeCourse(uid, course)`, `getAllCourses(uid)`, `deleteCourse(uid, courseId)`
+
+- **`friends/{friendUid}`**  
+  Documents for each approved friend.  
+  - _Helpers_: `getFriends(uid)`
+
+- **`events/{eventId}`** & **`allEvents/{eventId}`**  
+  User‑created events and the shared “all events” feed.  
+  - _Helpers_: `AddEventToDatabase(...)`, `FetchEventsFromDatabase(uid, setEvents)`, `SyncAllEventsFromDatabase(...)`, `DeleteEventFromDatabase(...)`
+
+- **`studySessions/{sessionId}`**  
+  Study‑session invites & RSVPs.  
+  - _Helpers_: `AddStudySessionToDatabase(...)`, `FetchStudySessionsFromDatabase(uid, setSessions)`, `DeleteStudySessionFromDatabase(...)`
 
 # How the App Works
 
