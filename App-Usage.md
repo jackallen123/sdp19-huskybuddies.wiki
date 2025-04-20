@@ -146,10 +146,6 @@ Our app uses Firestore with a small number of top‑level collections, and each 
 - **`friendRequests/{requestId}`**  
   Pending friend‑request docs with fields `{ from, to, status }`.
   - _Helpers_: `sendFriendRequest(...)`, `getIncomingFriendRequests(uid)`, `getOutgoingFriendRequests(uid)`, `acceptFriendRequest(...)`, `rejectFriendRequest(...)`, `cancelFriendRequest(...)`  
-- **`globalCache`**  
-  Holds courses and sections that are being cached with fields `{code, name}`.  
-- **`groups`**  
-  Group chat metadata [work in progress].  
 - **`messages`**  
   All direct‑message docs, each with:
   ```json
@@ -161,6 +157,10 @@ Our app uses Firestore with a small number of top‑level collections, and each 
   }
   ```
   - _Helpers_: `sendMessage(...)`, `getMessages(currentUid, otherUid, callback)`, `deleteMessage(messageId)`
+- **`globalCache`**  
+  Holds courses and sections that are being cached with fields `{code, name}`.  
+- **`groups`**  
+  Group chat metadata [work in progress].  
 
 ### `users/{uid}`  
 Each user document lives at `users/{uid}` and has these **subcollections**:
@@ -391,6 +391,9 @@ const toggleBuddy = (studentId) => {
 These matches are viewed in a component that is scrollable with each "Buddy" has a toggle button to match or unmatch.
 
 ---
+> ⚠️ **Deprecated Image**  
+> The page no longer looks like this.
+
 <div style="display: flex; gap: 100px;">
   <img src="https://github.com/user-attachments/assets/8cfcbe52-e58e-451a-a672-290da018c5fc" alt="" width="175">
   <img src="https://github.com/user-attachments/assets/18bbd84c-ba39-41c0-9e3e-8ade40b4cbcb" alt="" width="175">
@@ -399,14 +402,51 @@ These matches are viewed in a component that is scrollable with each "Buddy" has
 
 ---
 
-### Data Flow in the App
-- Frontend: 
-  - Sends requests to VERCEL_BASE_URL to retrieve course/section data
-  - Dynamically updates the user interface (course schedule)
+<div style="display: flex; gap: 100px;">
+  <img src="https://github.com/user-attachments/assets/3b56fb77-f1a0-480f-afb4-3b96abb71a8d" alt="" width="250">
+  <img src="https://github.com/user-attachments/assets/0102dae2-4224-4fb6-9945-79db0b325a67" alt="" width="250">
+</div>
 
-- Backend:
-  - Receives request from front-end and fetches the data using web-scraping
-  - Responds to front with current course information
+# Data Flow in The App
+
+### 1. Course Catalog (Read‑Only)
+- **Endpoint**: `GET ${VERCEL_BASE_URL}/courses/default/sections/data`  
+- **Flow**:  
+  1. Front‑end calls the Vercel API.  
+  2. API scrapes UConn catalog or returns cached data.  
+  3. Front‑end receives JSON array of `{ code, name }` and renders the list.
+
+### 2. User Authentication & Profile
+- **Auth**: Firebase Auth  
+- **On Login**:  
+  1. `auth.currentUser.uid` → `uid`.  
+  2. **Profile**: `getUserProfile(uid)` reads `users/{uid}/userProfile/profile`.  
+  3. **Settings**: `getUserSettings(uid)` reads `users/{uid}/settings/settings`.
+
+### 3. Manage Courses
+- **Read**: `getAllCourses(uid)` reads `users/{uid}/courses`.  
+- **Add**: `storeCourse(uid, course)` writes to `users/{uid}/courses/{courseId}`.  
+- **Delete**: `deleteCourse(uid, courseId)` removes the doc.
+
+### 4. Friend Requests & Buddy List
+- **Incoming**: `getIncomingFriendRequests(uid)` reads `friendRequests`.  
+- **Outgoing**: `getOutgoingFriendRequests(uid)`.  
+- **Accept/Reject**: `acceptFriendRequest(...)` or `rejectFriendRequest(...)`.  
+- **Buddy List**: `getFriends(uid)` reads `users/{uid}/friends`.
+
+### 5. Chat Messages
+- **Listener**: `getMessages(currentUid, otherUid, setMessages)` → real‑time updates.  
+- **Send**: `sendMessage(currentUid, otherUid, content)` → adds to `messages`.
+
+### 6. Events & Study Sessions
+- **Events**:  
+  - Listener: `FetchEventsFromDatabase(uid, setEvents)` on `users/{uid}/events`.  
+  - Sync: `SyncAllEventsFromDatabase(uid, setEvents)` → populates `allEvents`.  
+  - Delete: `DeleteEventFromDatabase(uid, eventId)`.
+- **Study Sessions**:  
+  - Listener: `FetchStudySessionsFromDatabase(uid, setSessions)`.  
+  - Add: `AddStudySessionToDatabase(...)`.  
+  - Delete: `DeleteStudySessionFromDatabase(...)`.  
 
 # Adding New Pages & Navigation
 
