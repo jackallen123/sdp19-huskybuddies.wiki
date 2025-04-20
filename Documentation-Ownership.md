@@ -4,7 +4,7 @@ Documentation Authors:
     - Configuration (Updated 4/1)
     - Wireframe & App Development (4/12)
 - Anna Abou-Francis 
-    - App Usage (need to start)
+    - App Usage (Updated 4/20)
 - Jack Allen
     - Backend Overview (Updated 4/16)
     - Added new info regarding Firebase implementation & Serverless API to [Backend Overview](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview)
