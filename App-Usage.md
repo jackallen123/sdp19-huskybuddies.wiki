@@ -69,6 +69,13 @@ Once the server is up, scan the QR code with the **Expo Go** app on your mobile 
 
 # Run the Backend
 
+> ⚠️ **Note (Backend Configuration)**  
+> The backend is now deployed on Vercel. You no longer need to run a local server for course data—just configure your environment:  
+> ```env
+> VERCEL_BASE_URL="https://sdp19-huskybuddies-git-main-jackallen123s-projects.vercel.app/api"
+> ```  
+> Add this line to your `.env` file at the project root or the app won’t be able to fetch course information.
+
 ## Overview
 Currently the backend implementation we have in place is responsible for retrieving and supplying course data necessary to make the app functional. It uses web scraping to fetch data from the UCONN catalog, see [Backend Overview: Web Scraping and API Design](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview:-Web-Scraping-and-API-Design) for more details.
 
@@ -82,7 +89,11 @@ cd ./HuskyBuddies/backend
 npm install
 ```
 
-### 3. Configure the IP Address [DEPRECATED - NO LONGER NEED TO SET IP]
+### 3. Configure the IP Address
+
+> ⚠️ **Deprecated Steps**  
+> You no longer need to manually configure IP addresses or run `index.ts` to serve the API—use the deployed endpoint via `VERCEL_BASE_URL` instead.
+
 To ensure the app can access the backend on mobile devices, replace marked areas with your machine's in the following files:
 - `addCourse.tsx`  *[can be found in ~/components/addCourse.tsx]*
 - `addSection.tsx` *[can be found in ~/components/addSection.tsx]*
@@ -106,7 +117,11 @@ To find your local IP address use the following commands:
 - For macOS/Linux: `ifconfig`
 - For Windows: `ipconfig`
 
-### 4. Start Running the Backend Server [DEPRECATED - NO LONGER NEED TO RUN BACKEND SEPARATELY]
+### 4. Start Running the Backend Server
+
+> ⚠️ **Deprecated Steps**  
+> You no longer need to manually configure IP addresses or run `index.ts` to serve the API—use the deployed endpoint via `VERCEL_BASE_URL` instead.
+
 In a separate terminal than the one running `npx expo start`, run the following command:
 ```bash
 npx ts-node index.ts
@@ -258,7 +273,7 @@ These matches are viewed in a component that is scrollable with each "Buddy" has
 
 ### Data Flow in the App
 - Frontend: 
-  - Sends a request to the backend for courses (section data)
+  - Sends requests to VERCEL_BASE_URL to retrieve course/section data
   - Dynamically updates the user interface (course schedule)
 
 - Backend:
