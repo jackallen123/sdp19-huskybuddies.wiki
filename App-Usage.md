@@ -2,6 +2,7 @@
 1. [Run the Frontend](#run-the-frontend)
 2. [Run the Backend](#run-the-backend)
 3. [How the App Works](#how-the-app-works)
+   - [Logging In & Profile Setup](#logging-in--profile-setup)
    - [Creating Your Course Schedule](#creating-your-course-schedule)
    - [Student Matching Algorithms](#student-matching-algorithms)
    - [Data Flow in The App](#data-flow-in-the-app)
@@ -138,6 +139,79 @@ This should populate the following message in your terminal: `server running on 
 
 ## Overview
 Now that the app is up and running with the backend. It is ready for use, here is a general guide for how users can go about interacting with and understanding the app:
+
+## Logging In & Profile Setup
+
+1. **Open the App & Log In**  
+   - Launch the Expo Go app on your device.
+   - Tap the **Sign Up** button and fill out information.
+   - Enter your email and password on the login screen and tap **Log In**.
+
+2. **Navigate to Settings**  
+   - After logging in, tap the ⚙️ **Settings** icon in the bottom navigation bar.
+
+3. **Edit Your Profile**  
+   - In Settings, tap **Edit Profile**.  
+   - A modal will slide up with the **ProfileEditor** form.  
+   - Update any of the following fields:
+     - **Name**  
+     - **Commuter** (toggle switch)  
+     - **Profile Picture** (tap the avatar to pick an image)  
+     - **Study Preferences** & **Other Study Preferences**  
+     - **Interests** & **Other Interests**  
+     - **Major** (dropdown)  
+     - **Clubs** (add/remove tags)  
+     - **Social Media Links** (add/remove tags)  
+
+<div style="display: flex; gap: 100px;">
+  <img src="https://github.com/user-attachments/assets/238b7a4a-2cbe-4363-902e-7ca7647fa759" alt="Profile" width="250">
+</div>
+
+4. **Save Changes**
+   - Tap Save in the top‑right of the modal header to persist your updates to Firestore.
+   - The modal will close and your updated profile will be displayed in Settings.
+
+```tsx
+// fetch profile from Firestore on mount
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const user = auth.currentUser;
+      if (user) {
+        try {
+          const profileData = (await getUserProfile(user.uid)) as UserProfile;
+          if (profileData) {
+            setName(profileData.name || '');
+            setIsCommuter(profileData.isCommuter || false);
+            setProfilePicture(profileData.profilePicture || null);
+            setStudyPreferences(profileData.studyPreferences || []);
+            setAdditionalStudyPreferences(profileData.additionalStudyPreferences || []);
+            setInterests(profileData.interests || []);
+            setAdditionalInterests(profileData.additionalInterests || []);
+            setMajor(profileData.major || null);
+            setClubs(profileData.clubs || []);
+            setSocialMediaLinks(profileData.socialMediaLinks || []);
+          }
+        } catch (error) {
+          console.error('Error fetching profile:', error);
+        }
+      }
+    };
+    fetchProfile();
+  }, []);
+```
+
+5. **Sign Out or Delete Account**
+   - To log out, tap Sign Out.
+   - To remove your account permanently, tap Delete Account and confirm the prompt.
+
+### Using Dark Mode
+1. Go to **Settings** (⚙️ icon in the bottom bar).  
+3. Toggle **Dark Mode** on or off.  
+4. The app’s theme will switch immediately—and stay in your preferred mode on every launch.
+
+<div style="display: flex; gap: 100px;">
+  <img src="https://github.com/user-attachments/assets/c98ad011-0699-4b2a-912a-1e29245900ab" alt="DarkMode" width="250">
+</div>
 
 ## Creating Your Course Schedule
 1. **Open the App on Expo Go**:
