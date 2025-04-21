@@ -184,7 +184,7 @@ Home page on mobile:
 
 ## b. Expo
 
-Expo is a dependency which supports react-native to streamline the mobile development process. Expo includes an SDK (Software Development Kit) with integrated components specific to mobile applications. The most advantageous use of Expo for Husky Buddies is the single codebase which can be shared for the development of applications across iOS and Android devices. As such, Expo nullifies the need for two separate codebases that support Husky Buddies on both iOS and Android devices.
+Expo is a dependency which supports @react-native to streamline the mobile development process. Expo includes an SDK (Software Development Kit) with integrated components specific to mobile applications. The most advantageous use of Expo for Husky Buddies is the single codebase which can be shared for the development of applications across iOS and Android devices. As such, Expo nullifies the need for two separate codebases that support Husky Buddies on both iOS and Android devices.
 
 In addition, Expo Go is a mobile application that is used while developing Husky Buddies. Expo Go allows developers to actively view updates to the codebase during development in real time. For example, The mobile app allows an instant preview of the application after scanning a QR code. Furthermore, the Expo Command Line Interface can be used to view errors and bugs in real time as they occur. The combination of Expo Go and the Expo CLI simplify development of Husky Buddies by enabling multiple developers to simultaneously test and tweak new features without additional configuration. In practice, this efficiency gives way to quick iterations.
 
@@ -202,5 +202,65 @@ Expo CLI:
 Overall, Expo is ideal for Husky Buddies because it allows rapid prototyping and curtails the need for development using both Xcode and Android Studio.
 
 ## c. @react-navigation
-react-navigation/native, react-navigation/native-stack, and react-navigation/stack are dependencies which overall handle users’ navigation between pages of Husky Buddies. reactive-navigation/native specifically provides components to manage the navigation bar at the bottom of the application window. react-navigation/native-stack allows faster transition between screens. Lastly, react-navigation/stack grants developers to implement more complex screen transitions.
+@react-navigation/native, @react-navigation/native-stack, and @react-navigation/stack are dependencies which overall handle users’ navigation between pages of Husky Buddies. reactive-navigation/native specifically provides components to manage the navigation bar at the bottom of the application window. @react-navigation/native-stack allows faster transition between screens. Lastly, @react-navigation/stack grants developers to implement more complex screen transitions.
 
+
+##d. @react-native-async-storage/async-storage
+@react-native-async-storage/async-storage is a dependency that provides an unencrypted, asynchronous key-value storage system. For Husky Buddies, it is used to store and retrieve messages between a logged in user and their friends on each device. on a user's device. @react-native-async-storage/async-storage uses API methods like getItem, setItem, and removeItem for managing data. Ultimately, this module allows message data to persist between app restarts.
+
+For example, storing messages in SingleChat.tsx:
+
+```
+  try { 
+    await AsyncStorage.setItem(`chat_${userId}_${otherUserId}`, JSON.stringify(updatedMessages)); //store new messages in AsyncStorage
+  } catch (error) {
+    console.error("Error storing messages:", error);
+  }
+};
+```
+
+## e. @react-native-firebase/app
+@react-native-firebase/app is the central Firebase module used to initialize Firebase services within a React Native application. For Husky Buddies, this module is required to connect to Firebase’s development tools.
+
+@react-native-firebase/app is refernced in `serverConfig.js` when to initialize and a reference to the Cloud Firestore database instance and the application.
+
+```
+/*
+    * Firebase configuration file specifically for serverless functions
+*/
+
+const { initializeApp } = require("firebase/app");
+const { getFirestore } = require("firebase/firestore");
+
+// these will be fetched from vercel secrets
+const firebaseConfig = {
+  apiKey: process.env.FIREBASE_API_KEY,
+  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.FIREBASE_APP_ID,
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app); //NOTE
+
+module.exports = { db };
+```
+
+## f. @react-native-firebase/auth
+@react-native-firebase/auth is used for user authentication in Husky Buddies. This module enables sign in/out and session management using email and password.
+
+Most relevant is the email/password sign-in logic from `authService.js`:
+
+```
+const signIn = async (email, password) => {
+    try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        return userCredential.user;
+    } catch (error) {
+        console.error("Error signing in:", error.message);
+        throw error;
+    }
+};
+```
