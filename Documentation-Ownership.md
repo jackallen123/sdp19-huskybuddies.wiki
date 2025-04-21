@@ -21,5 +21,8 @@ Documentation Authors:
         - Updated How Does This App Accomplish Its Goals?
         - Removed Future Directions for Husky Buddies and replaced with Project Summary
 - Tageria Davis
-    - Packages (need to start)
-    - FAQ (need to start)
+    - Packages (Updated 4/21)
+        - Added information on Firebase packages
+    - FAQ (Updated 4/21)
+        - Updated to include questions related to backend development
+        - Added diagram for structure of Firestore collections
