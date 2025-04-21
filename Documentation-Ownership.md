@@ -14,7 +14,12 @@ Documentation Authors:
     - Backend Overview (Updated 4/16)
     - Added new info regarding Firebase implementation & Serverless API to [Backend Overview](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview)
 - Alexander Torino
-    - Home (need to start)
+    - Home (Updated 4/20)
+        - Updated Key Features
+        - Updated What Does this app solve?
+        - Updated Key Problems Addressed
+        - Updated How Does This App Accomplish Its Goals?
+        - Removed Future Directions for Husky Buddies and replaced with Project Summary
 - Tageria Davis
     - Packages (need to start)
     - FAQ (need to start)
