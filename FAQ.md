@@ -92,6 +92,7 @@ IV. Press `a` to start Android emulator
 Husky Buddies is designed primarily for a mobile application. However, the app’s functionality can be viewed using a web browser.
 
 I. Start the project by running `npx expo start`.
+
 II. Press `w` in Expo CLI or copy the link from “Web is waiting on http://localhost:8081” 
 
 # 8. Why won’t the app load?
@@ -112,11 +113,17 @@ Application loading on mobile:
 # 9. How can I add a feature to the project?
 
 I. Familiarize yourself with the HuskyBuddies codebase to understand the project structure before contributing.
+
 II. Create a feature branch. In terminal, `git checkout -b <feature>/<new-feature-name>`.
+
 III. Ensure the feature branch is caught up with the most recent updates from the main branch. `git fetch origin`.
+
 IV. Switch to feature branch, `git checkout feature-branch`.
+
 V. Merge or rebase the main branch to bring in changes from main branch to feature branch, if necessary.
+
 VI. Commit changes by running `git commit -m “[feature update]`.
+
 VII. Create a pull request in GitHub repo.
 
 # 10. What should I do if I face a dependency issue?
@@ -140,4 +147,58 @@ If the dependency was not correctly installed, you can reinstall by running npm 
 
 After launching the app, check error messages in the Expo CLI as well as the Expo Debugger. The Expo Debugger includes information about warnings and runtime errors.
 
+
+# 13. What if the app is not loading recent project changes? 
+
+Changes might not be reflected after restarting a new instance of the app for multiple reasons. Likely this is caused by pulling changes from another branch and running a build with old dependencies. To fix, clear the bundler cache using the following command:
+
+`npx expo start --clear`.
+
+# 14. What is Firebase?
+Built by Google, Firebase is a Backend-as-a-Service platform that provides app development tools. The array of tools allows for stream-lined development. For Husky Buddies, key tools include
+
+* Authentication 
+	* Built in security and session management.
+	* Used for secure user sign in and sign up (email/password).
+* NoSQL database 
+	* Firestore stores and syncs data in app across devices. 
+	* Used to manage events, handle direct messaging, enable student matching, and store user app preferences.
+* Cloud storage
+	* Store user-generated files. 
+	* Store photos uploaded by users to their profiles.
+* Analytics
+	* Track traffic and writes to application to provide insight on application usage.
+
+# 15. How is data structured in Firebase?
+<img width="840" alt="fbDB-1" src="https://github.com/user-attachments/assets/3b0315d7-d256-4514-ab95-228f4e2c10ed">
+
+<img width="840" alt="fbDB-2" src="https://github.com/user-attachments/assets/03db6028-a122-44a7-8a8e-6f00ae62c669">
+
+# 16. How do I debug when implementing backend?
+
+When implementing backend, `console.log()` and `console.error()` statements are useful for checking for an expected output. 
+
+Log statements are particularly useful for viewing the output of a fetch to the database when inspecting component logic.
+
+For example, debugging a message fetch in `SingleChat.tsx`,
+
+```//Fetch messages between logged-in user and other user (of the selected chat) upon press/when component mounts...
+useEffect(() => {
+  console.log("\n \n Chat Messages:", chatMessages)
+  console.log("Checking userId and otherUserId before fetching messages...");
+  console.log("userId:", userId);
+  console.log("otherUserId:", otherUserId);
+
+  if (!userId || !otherUserId) {
+    console.warn("[!] userId or otherUserId missing. Skipping message fetch...");
+    return; // exit effect if a uid is missing
+  }
+
+  console.log("Fetching messages between:", userId, "and", otherUserId); // called whenever messages are updated in Firestore
+
+  const unsubscribe = getMessages(userId, otherUserId, async (messages: any[]) => {
+    console.log("Messages from Firestore:", messages);
+```
+
+The console log statements confirm the expected user IDs and that the expected messages are returned from Firestore.
 
