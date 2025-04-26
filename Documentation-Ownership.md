@@ -2,9 +2,9 @@ Documentation Authors:
 
 - Hanna Hollenbeck 
     - Configuration (Updated 4/1)
-    - Added new files and deleted old ones
+      - Added new files and deleted old ones
     - Wireframe & App Development (Updated 4/12)
-    - Updated pictures and features
+      - Updated pictures and features
 - Anna Abou-Francis 
     - App Usage (Updated 4/20)
       - Updated information on running backend (added some deprecation flags + new information)
@@ -14,7 +14,7 @@ Documentation Authors:
       - Updated data flow in app
 - Jack Allen
     - Backend Overview (Updated 4/16)
-    - Added new info regarding Firebase implementation & Serverless API to [Backend Overview](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview)
+      - Added new info regarding Firebase implementation & Serverless API to [Backend Overview](https://github.com/jackallen123/sdp19-huskybuddies/wiki/Backend-Overview)
 - Alexander Torino
     - Home (Updated 4/20)
         - Updated Key Features
