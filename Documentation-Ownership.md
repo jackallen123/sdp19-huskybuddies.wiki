@@ -2,7 +2,9 @@ Documentation Authors:
 
 - Hanna Hollenbeck 
     - Configuration (Updated 4/1)
-    - Wireframe & App Development (4/12)
+    - Added new files and deleted old ones
+    - Wireframe & App Development (Updated 4/12)
+    - Updated pictures and features
 - Anna Abou-Francis 
     - App Usage (Updated 4/20)
       - Updated information on running backend (added some deprecation flags + new information)
